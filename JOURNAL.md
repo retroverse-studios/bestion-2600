@@ -11,3 +11,5 @@
 **What the test found.** The sums and the words were right the first time. The wheel was not: it showed the first beasts for two frames each, thirty a second, which is a flicker and not a wheel. It now shows ten a second at most.
 
 **The placemat.** The first page said THE MAT SAYS MONKEY, and nobody would have known which mat. It says PLACEMATS SAY MONKEY now.
+
+**A page.** Michael asked for a page for each version that says it is coming. The machine has a red and gold cabinet with a wheel in its window, and stands under a dust sheet that can be lifted, at the end of the row in [the arcade](https://fortune.retroverse.studio/).

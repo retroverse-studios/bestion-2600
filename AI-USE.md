@@ -1,6 +1,6 @@
 # How AI was used
 
-BESTION is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2027-01-01: a brief and a first cartridge.
+BESTION is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2027-01-01: a brief, a first cartridge and a page that says it is coming.
 
 ## What generative AI models did
 
@@ -10,17 +10,18 @@ BESTION is made with the help of generative AI models. This page says what they 
 - **The pictures.** Drew the twelve heads, in code.
 - **The readings.** Wrote them all.
 - **The tests.** Wrote the model of the sums and the program that plays the cartridge and checks it.
+- **The page.** Wrote the words, the HTML, the styles and the script. An image model painted the cabinet and the dust sheet, from descriptions that a language model wrote. A program put the cartridge's twelve animals on the wheel.
 - **The documents.** Wrote the README, the journal and this page.
 
 ## What I did
 
-I asked whether ASTRON should have a Chinese horoscope, or whether that should be an app of its own. I chose the name from three. I asked for the Atari 2600 version first and the big one after it, as we did with others in the family.
+I asked whether ASTRON should have a Chinese horoscope, or whether that should be an app of its own. I chose the name from three. I asked for the Atari 2600 version first and the big one after it, as we did with others in the family. I asked for a page for each that says it is coming.
 
 I have followed the Atari 2600 scene for years and I am not an expert on this machine. The people who worked out how to program it are.
 
 ## What AI did not make
 
-The twelve beasts, the five elements and the calendar are Chinese, and many centuries old. So is the story of the race across the river, which the readings borrow from. The dates come from the [Swiss Ephemeris](https://www.astro.com/swisseph/), by Dieter Koch and Alois Treindl, through ASTRON, and were compared with the calendar of the [Hong Kong Observatory](https://www.hko.gov.hk/en/gts/time/conversion.htm). The lab kit under the cartridge is this studio's own, made in the same way. dasm assembles the code, and Pillow draws the pictures.
+The twelve beasts, the five elements and the calendar are Chinese, and many centuries old. So is the story of the race across the river, which the readings borrow from. The dates come from the [Swiss Ephemeris](https://www.astro.com/swisseph/), by Dieter Koch and Alois Treindl, through ASTRON, and were compared with the calendar of the [Hong Kong Observatory](https://www.hko.gov.hk/en/gts/time/conversion.htm). The lab kit under the cartridge is this studio's own, made in the same way. dasm assembles the code, and Pillow draws the pictures. The fonts on the page are Limelight, by Eben Sorkin, and Alegreya Sans, by Juan Pablo del Peral.
 
 ## How the work is checked
 
@@ -28,6 +29,7 @@ The twelve beasts, the five elements and the calendar are Chinese, and many cent
 - I check the work by playing it. I do not review the code line by line; the automated checks below do that job.
 - A program plays the cartridge with the joystick, in an emulator of the console's processor that counts every cycle. It watches the whole wheel for four birthdays. It checks the sums for the days on each side of the New Year and of the start of spring in all 200 years, and reads every page for enough birthdays to meet every line the cartridge can say. It also presses buttons at random, and checks that every frame has the right number of lines.
 - Another program compares 24 years with the Hong Kong Observatory's calendar. Three are years where another calendar program disagreed with ours. The rest have the New Year and the start of spring on one day, or a leap month near the New Year, or are there to have some from each part of the two centuries. All 24 agree.
+- The page was opened by a program at the sizes of a phone and a computer. It lifted the sheet, followed the links, and looked for errors.
 
 Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/bestion-2600/issues) or send a pull request.
 

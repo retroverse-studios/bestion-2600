@@ -2,6 +2,8 @@
 
 The twelve beasts of the Chinese years, for the Atari 2600. Enter a birthday, watch the years go round, and see which beast they stop at.
 
+**[Its page](https://bestion-2600.retroverse.studio/)**, where the machine is still under a dust sheet.
+
 **Status, 2027-01-01:** a first cartridge that can be played. It asks for a birthday, turns the wheel, and gives a short reading for the beast and its element. A title screen, a page on how it works, two people together and a code for a phone are to come. The [brief](BRIEF.md) has the plan and the [journal](JOURNAL.md) tells how it goes.
 
 A Chinese year does not begin on 1 January. It begins at the New Year, between 21 January and 20 February, on a different day each time. Somebody born on 5 February 1985 is a Rat, although a restaurant placemat says 1985 is the Ox. BESTION has the date of every New Year from 1900 to 2099, and says so when the placemat is wrong.
@@ -29,7 +31,11 @@ A 32K cartridge of the 3E kind, on the studio's lab kit, which is copied into `k
 
 ## The family
 
-BESTION is meant for the Fortune Machines, beside [NUMERON](https://github.com/retroverse-studios/numeron-2600), [ASTRON](https://github.com/retroverse-studios/astron-2600), [BIORON](https://github.com/retroverse-studios/bioron-2600) and the others. A bigger version for the browser is to follow this one.
+BESTION is the ninth of the [Fortune Machines](https://fortune.retroverse.studio/), beside [NUMERON](https://github.com/retroverse-studios/numeron-2600), [ASTRON](https://github.com/retroverse-studios/astron-2600), [BIORON](https://github.com/retroverse-studios/bioron-2600) and the others. A [bigger version](https://github.com/retroverse-studios/bestion) for the browser is to follow this one.
+
+## The page
+
+`site/` is the page. It is written by `tools/soon.py` in [fortune-machines](https://github.com/retroverse-studios/fortune-machines), so change it there.
 
 ## Who made this, and how
 
@@ -37,4 +43,4 @@ BESTION is made with the help of generative AI models, under the direction of Mi
 
 ## Licence
 
-The code is under the MIT licence, in [`LICENSE`](LICENSE). The words and pictures are under the licence in [`LICENSE-DOCS`](LICENSE-DOCS).
+The code is under the MIT licence, in [`LICENSE`](LICENSE). The words and pictures, the page included, are under the licence in [`LICENSE-DOCS`](LICENSE-DOCS).
