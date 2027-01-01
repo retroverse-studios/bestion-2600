@@ -12,7 +12,7 @@ It is for fun: there is no scientific evidence that it tells anybody anything, a
 
 ## Playing it
 
-Build it, then open `build/bestion.bin` in [Stella](https://stella-emu.github.io/):
+It is in The Fortune Machines drawer at [Switchbox](https://switchbox.retroverse.studio/), which plays it in the browser. Or build it, then open `build/bestion.bin` in [Stella](https://stella-emu.github.io/):
 
     make
     stella -bs 3E build/bestion.bin
@@ -40,7 +40,7 @@ BESTION is the ninth of the [Fortune Machines](https://fortune.retroverse.studio
 
 ## The page
 
-`site/` is the page. `index.html` is written by `tools/soon.py` in [fortune-machines](https://github.com/retroverse-studios/fortune-machines), so change it there.
+`site/` is the page. `index.html` is written by `tools/soon.py` in [fortune-machines](https://github.com/retroverse-studios/fortune-machines), so change it there. `make site` puts a copy of the cartridge in it, which is the one Switchbox plays.
 
 ## Who made this, and how
 

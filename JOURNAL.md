@@ -21,3 +21,5 @@
 **Two people.** The title asks whether it is for one or for two, and there is a menu after a reading. What is between two beasts is only how far apart they are on the wheel, so the cartridge works it out and needs no table. The friends, pairs and opposites were first written down from memory. They were looked up before any words were written, and were right.
 
 **A sum that lost its day.** The sums had to move to another part of the cartridge to make room, and on the way they lost the day of the month. Two people read perfectly, because those tests used June, where the New Year cannot matter. The older test of every New Year caught it at once.
+
+**On the shelf.** Michael asked for it in The Fortune Machines drawer at Switchbox, where anybody can play it in the browser. The words have still not been read by somebody who grew up with the twelve beasts.

@@ -37,5 +37,10 @@ test-game: | test-how test-title
 $(TESTS:%=test-%): test-%: $(ROM)
 	$(PY) tests/test_$*.py
 
-.PHONY: all test $(TESTS:%=test-%)
+# The copy that Switchbox plays. Test first, and commit it.
+site/$(NAME).bin: $(ROM)
+	cp $< $@
+site: site/$(NAME).bin
+
+.PHONY: all site test $(TESTS:%=test-%)
 .DELETE_ON_ERROR:
