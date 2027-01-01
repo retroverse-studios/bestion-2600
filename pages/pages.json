@@ -19,6 +19,10 @@
     {
       "from": "BRIEF.md",
       "to": "brief.html"
+    },
+    {
+      "from": "book/TO-CHECK.md",
+      "to": "to-check.html"
     }
   ]
 }

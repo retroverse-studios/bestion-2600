@@ -61,6 +61,8 @@ The readings joke about the player and never about the tradition. Somebody who g
 - The old lists of the animals, the thieves and Wang Chong: [Chinese Wikipedia](https://zh.wikipedia.org/wiki/生肖), which quotes the scholars, and Wang Chong's own chapters [14](https://zh.wikisource.org/wiki/論衡/14) and [66](https://zh.wikisource.org/wiki/論衡/66). Read on 2027-01-01.
 - Which element feeds which, and which keeps which in check: [Wikipedia, Wuxing](https://en.wikipedia.org/wiki/Wuxing_(Chinese_philosophy)).
 
+- More history, for the beginner's book: its last page but one has the links, and [`book/TO-CHECK.md`](book/TO-CHECK.md) says which of it rests on one source. Read on 2027-01-01.
+
 ## Words for it
 
 - **It says "Chinese horoscope" first.** The title screen, the manual and the web pages all do. Michael did not get the joke about placemats, and was right that nothing on the screen said what this was.

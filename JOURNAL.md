@@ -37,3 +37,9 @@
 **What is it?** Michael asked what the placemat joke meant. In America, Chinese restaurants put the twelve animals on paper mats, and we had built a title line, a warning and a whole web page on that. The joke meant nothing to Michael, who also pointed out that nothing said "Chinese horoscope". The title says it now, PLACEMATS SAY OX is SOME LISTS SAY OX, and the mat is one paragraph in the manual's history.
 
 **Beasts.** Michael asked if the name was offensive. The name is an old French word for a small animal. But in Chinese it is a strong insult to call somebody a beast, and our words said "which beast you are". They say animal now.
+
+**A book for beginners.** *Coming round again* is 76 pages, for doing it with a pencil and no console at all. Each animal has a red page with its head on a round of cut paper, and its years from 1924 to 2044.
+
+**Who is sixty?** The round of sixty wanted a sixtieth birthday in the story, and we gave it to Nell's dad. BIORON's book already said how many days old he is, which makes him seventy-four. So it went to an uncle who was born ten days before a New Year, and has been given goats since 1979. Then the sums did the rest. The neighbour from RUNON's book could be a Goat without changing her age, and the Horse and the Goat are one of the six pairs.
+
+**The cat.** It is not on the list. It is on the back cover.

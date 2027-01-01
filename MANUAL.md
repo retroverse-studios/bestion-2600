@@ -254,6 +254,8 @@ The Cat is not there. In this telling the Cat was on the Ox too, and the Rat pus
 
 Those lists are nearly ours, and not quite. The one from Fangmatan has an insect or a worm where the Dragon is. The one from Shuihudi has a deer where the Horse is, and the horse is one place later. Scholars think that some of the differences are mistakes in the copying.
 
+There is more of this in [the book for beginners](https://bestion-2600.retroverse.studio/bestion-book.pdf), with forty-one goats in it.
+
 **All twelve.** In the first century AD a writer named Wang Chong wrote a book of arguments against things that people believe. One of them was about the twelve animals. If everything is ruled by its element, he asked, why does the Rat, who is water, not chase the Horse, who is fire? Over two chapters he names all twelve, and they are the same as today's.
 
 **The sixty.** The round of sixty is older than any of the animals. It was used to count days on the oracle bones of the Shang, more than three thousand years ago, and began to be used for years in the third century BC.

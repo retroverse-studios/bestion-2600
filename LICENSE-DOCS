@@ -7,6 +7,7 @@ This license applies to the WRITTEN AND VISUAL CONTENT of this project:
 
   - the readings in words/
   - the pictures drawn by tools/beasts.py
+  - the book for beginners in book/, except the fonts
   - the page and its paintings in site/, except the fonts
   - README.md and the other Markdown files, and any pages made from them
 

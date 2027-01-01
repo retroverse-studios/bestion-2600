@@ -60,5 +60,9 @@ pages:
 	node ../landing-kit/pages.mjs
 	node ../landing-kit/pages.mjs check
 
-.PHONY: all site pages test test-report $(TESTS:%=test-%)
+# The book for beginners. It takes about five seconds. Needs Chrome, pypdf, pdftotext, pdftoppm and a Chinese font.
+book:
+	$(PY) book/make.py
+
+.PHONY: all site pages book test test-report $(TESTS:%=test-%)
 .DELETE_ON_ERROR:
