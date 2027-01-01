@@ -1,0 +1,40 @@
+# How AI was used
+
+BESTION is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2027-01-01: a brief and a first cartridge.
+
+## What generative AI models did
+
+- **The brief.** Suggested that the Chinese years should be a machine of their own and not a page of ASTRON, suggested names, and wrote [`BRIEF.md`](BRIEF.md).
+- **The dates.** Wrote the program that works out each New Year and each start of spring.
+- **The cartridge.** Designed the wheel and the pages, and wrote the 6502 assembly code, the Python programs that make its tables and pictures, and the sounds. The date page and the way the screen is drawn come from BIORON and NUMERON, two cartridges of this studio made in the same way.
+- **The pictures.** Drew the twelve heads, in code.
+- **The readings.** Wrote them all.
+- **The tests.** Wrote the model of the sums and the program that plays the cartridge and checks it.
+- **The documents.** Wrote the README, the journal and this page.
+
+## What I did
+
+I asked whether ASTRON should have a Chinese horoscope, or whether that should be an app of its own. I chose the name from three. I asked for the Atari 2600 version first and the big one after it, as we did with others in the family.
+
+I have followed the Atari 2600 scene for years and I am not an expert on this machine. The people who worked out how to program it are.
+
+## What AI did not make
+
+The twelve beasts, the five elements and the calendar are Chinese, and many centuries old. So is the story of the race across the river, which the readings borrow from. The dates come from the [Swiss Ephemeris](https://www.astro.com/swisseph/), by Dieter Koch and Alois Treindl, through ASTRON, and were compared with the calendar of the [Hong Kong Observatory](https://www.hko.gov.hk/en/gts/time/conversion.htm). The lab kit under the cartridge is this studio's own, made in the same way. dasm assembles the code, and Pillow draws the pictures.
+
+## How the work is checked
+
+- I will play it in Stella, in the browser, and from a Harmony cartridge on a real Atari 2600, early in the build and again when it is finished. I plan to try it on an UnoCart and a Wi-Fi cartridge too.
+- I check the work by playing it. I do not review the code line by line; the automated checks below do that job.
+- A program plays the cartridge with the joystick, in an emulator of the console's processor that counts every cycle. It watches the whole wheel for four birthdays. It checks the sums for the days on each side of the New Year and of the start of spring in all 200 years, and reads every page for enough birthdays to meet every line the cartridge can say. It also presses buttons at random, and checks that every frame has the right number of lines.
+- Another program compares 24 years with the Hong Kong Observatory's calendar. Three are years where another calendar program disagreed with ours. The rest have the New Year and the start of spring on one day, or a leap month near the New Year, or are there to have some from each part of the two centuries. All 24 agree.
+
+Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/bestion-2600/issues) or send a pull request.
+
+## The project history
+
+Commits that a model helped with carry a `Co-Authored-By` line. So far that is all of them.
+
+## More
+
+Our other cartridges are at [2600.retroverse.studio](https://2600.retroverse.studio/). *[Design the Game, Direct the AI](https://michael-borck.github.io/design-the-game-direct-ai/)* is a book about working this way.
