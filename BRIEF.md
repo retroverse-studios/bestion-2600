@@ -41,7 +41,7 @@ A reading goes to a phone as a QR code with two birthdays in it, or one and noug
 ## Still to come, on the cartridge
 
 - What this year is like for you, from its beast and yours.
-- The family's other parts: three readers, a manual, a page and a box.
+- The family's other parts: three readers, a page of its own and a box.
 
 ## For the big version
 
@@ -58,4 +58,5 @@ The readings joke about the player and never about the tradition. Somebody who g
 - The race: [Wikipedia, Chinese zodiac](https://en.wikipedia.org/wiki/Chinese_zodiac). It gives one telling of several.
 - The friends, the clashes and the six pairs: [a table in Chinese](https://vocus.cc/article/6b2e704cfd8978000164c39c) that gives all three, and the harms, and says how each is made. [Your Chinese Astrology](https://www.yourchineseastrology.com/zodiac/compatibility/4trines/) has the groups of friends. Read on 2027-01-01.
 - The sixty names, in characters and in pinyin, and their order: [Wikipedia, Sexagenary cycle](https://en.wikipedia.org/wiki/Sexagenary_cycle). A program compared all sixty on 2027-01-01.
+- The old lists of the animals, the thieves and Wang Chong: [Chinese Wikipedia](https://zh.wikipedia.org/wiki/生肖), which quotes the scholars, and Wang Chong's own chapters [14](https://zh.wikisource.org/wiki/論衡/14) and [66](https://zh.wikisource.org/wiki/論衡/66). Read on 2027-01-01.
 - Which element feeds which, and which keeps which in check: [Wikipedia, Wuxing](https://en.wikipedia.org/wiki/Wuxing_(Chinese_philosophy)).

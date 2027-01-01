@@ -40,6 +40,7 @@ $(DATA): tools/web_data.py tools/model.py tools/qr.py tools/beasts.py tools/newy
 	$(PY) tools/web_data.py $@
 test: $(TESTS:%=test-%) test-report
 	$(PY) $(KIT)/tools/vendor.py --check .
+	$(PY) tools/manual.py --check
 test-game: | test-how test-title
 $(TESTS:%=test-%): test-%: $(ROM)
 	$(PY) tests/test_$*.py
@@ -53,5 +54,11 @@ site/$(NAME).bin: $(ROM)
 	cp $< $@
 site: site/$(NAME).bin $(DATA)
 
-.PHONY: all site test test-report $(TESTS:%=test-%)
+# The manual and the other documents as pages, and the manual's PDF. Needs Node, pandoc, Chrome and the studio's landing-kit beside this folder.
+pages:
+	$(PY) tools/manual.py
+	node ../landing-kit/pages.mjs
+	node ../landing-kit/pages.mjs check
+
+.PHONY: all site pages test test-report $(TESTS:%=test-%)
 .DELETE_ON_ERROR:

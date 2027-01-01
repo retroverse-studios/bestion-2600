@@ -1,0 +1,24 @@
+{
+  "repo": "https://github.com/retroverse-studios/bestion-2600",
+  "pages": [
+    {
+      "from": "MANUAL.md",
+      "to": "manual.html",
+      "toc": 2,
+      "pdf": true,
+      "description": "The manual for BESTION, the twelve beasts of the Chinese years for the Atari 2600: how to play it, how to find your beast with a pencil, every New Year from 1900 to 2099, and where it all comes from."
+    },
+    {
+      "from": "AI-USE.md",
+      "to": "ai-use.html"
+    },
+    {
+      "from": "JOURNAL.md",
+      "to": "journal.html"
+    },
+    {
+      "from": "BRIEF.md",
+      "to": "brief.html"
+    }
+  ]
+}

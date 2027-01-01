@@ -1,6 +1,6 @@
 # How AI was used
 
-BESTION is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2027-01-01: a brief, a cartridge with its title, its readings for one person and for two and its QR code, a web page that a phone opens from that code, and a page that says it is coming.
+BESTION is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2027-01-01: a brief, a cartridge with its title, its readings for one person and for two and its QR code, a web page that a phone opens from that code, a manual, and a page that says it is coming.
 
 ## What generative AI models did
 
@@ -11,6 +11,7 @@ BESTION is made with the help of generative AI models. This page says what they 
 - **The title.** Drew the machine with a beast's ears and a wheel for a face, in code, and wrote the page about how it works.
 - **The readings.** Wrote them all, and looked up which beasts are friends, pairs and opposites.
 - **The QR code and the placemat.** Wrote the code that draws the QR code, which comes from BIORON, and designed and wrote the web page it opens.
+- **The manual.** Wrote it, looked up the history in it, took its pictures from the cartridge, and wrote the program that makes its tables.
 - **The tests.** Wrote the model of the sums and the program that plays the cartridge and checks it.
 - **The page.** Wrote the words, the HTML, the styles and the script. An image model painted the cabinet and the dust sheet, from descriptions that a language model wrote. A program put the cartridge's twelve animals on the wheel.
 - **The documents.** Wrote the README, the journal and this page.
@@ -32,6 +33,7 @@ The twelve beasts, the five elements and the calendar are Chinese, and many cent
 - A program plays the cartridge with the joystick, in an emulator of the console's processor that counts every cycle. It watches the whole wheel for four birthdays. It checks the sums for the days on each side of the New Year and of the start of spring in all 200 years, and reads every page for enough birthdays to meet every line the cartridge can say. It reads every beast with every beast and every element with every element. It compares every dot and colour of the title and of the page on how it works, and reads the QR code. It compares the QR code of a reading square by square, for one person and for two, and checks that the same menu comes back after it. It also presses buttons at random, and checks that every frame has the right number of lines.
 - Another program compares the web page's readings with the cartridge's: 4,000 of them, half for two people and about half of the birthdays beside a New Year or the start of spring. A QR reader that is part of macOS read a code off an emulator's screen.
 - Another program compares 24 years with the Hong Kong Observatory's calendar. Three are years where another calendar program disagreed with ours. The rest have the New Year and the start of spring on one day, or a leap month near the New Year, or are there to have some from each part of the two centuries. All 24 agree.
+- The manual's tables, and the numbers in its sentences, are compared with the cartridge's sums. Its links within the site are checked too.
 - The page was opened by a program at the sizes of a phone and a computer. It lifted the sheet, followed the links, and looked for errors. The placemat was opened in the same way, saved, deleted, brought back and printed.
 
 Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/bestion-2600/issues) or send a pull request.

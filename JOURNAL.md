@@ -27,3 +27,9 @@
 **To a phone.** Michael asked whether it would have the full reading by QR code, as the others do. It has now. The code carries two birthdays, and the page works out everything else. The cartridge jokes that placemats get the date wrong, so the page is a paper placemat with the right dates. It is red and gold on cream with a scalloped edge, and your beast is lit on a wheel of twelve.
 
 **Inside out.** The first scallops curved the wrong way, half the words were dark brown on black, and it printed on two sheets, the second with nothing on it but a border. All three took one look to see, and no test had noticed.
+
+**The manual.** It has every New Year for two hundred years in one table, so anybody can find their beast with a pencil. Pac-Man turned out to be a Monkey and the console a Snake, which are one of the six pairs, so tradition approves of Pac-Man on the 2600.
+
+**Catching thieves.** The oldest lists of the twelve animals are not about birthdays. They are for finding whoever stole your things: each day had an animal, and it told you what the thief looked like.
+
+**1985.** The New Year comes back to nearly the same date every nineteen years. In two centuries it fails for one year, 1985, which was already our example of a placemat getting it wrong. We had picked it before we knew.
