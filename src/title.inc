@@ -103,9 +103,18 @@ TiKernel
         include "title_pic0.inc"
 
         SUBROUTINE
+First   .byte 1, 1, 80, 1, 1, 80
+
 TiInit  lda #0
         ldy #K_OPTS             ; whoever comes next is alone, until they say
         jsr Keep
+        ldy #K_MODE
+        jsr Keep
+        ldy #K_DATES-1          ; and begins from 1 January 1980, as a friend does
+.d      lda First,y
+        jsr Keep
+        dey
+        bpl .d
         ldx #0
         stx idle
         stx tmode

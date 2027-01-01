@@ -30,11 +30,24 @@ UND_TICKS = 34                  ; the mark
 BIG_TICKS = 21                  ; a column of the large picture
 
         SUBROUTINE
-BeInit  ldy #K_DATES-1          ; from the title: 1 January 1980 for both, whoever was here before
-.d      lda First,y
-        jsr Keep
-        dey
-        bpl .d
+BeInit  ldy #K_MODE             ; from the title, for a birthday. From the QR code, back to the menu of the same reading
+        jsr Kept
+        tax
+        beq AskYou
+        and #$81
+        sta mode
+        jsr Clean
+        lda #OPEN
+        sta irisT
+        jsr Again
+ToMenu  lda #ST_MENU
+        sta state
+        lda #1
+        sta pick
+        ldx #FX_MENU
+        jsr FarX
+        lda #SFX_MOVE
+        jmp Play0
 ; AskYou: for a birthday, starting from the last one given. AskFriend: for a friend's.
 AskYou  ldy #K_OPTS             ; $40 if the title says that a friend comes next
         jsr Kept
@@ -43,22 +56,7 @@ AskFriend
         lda #1
 .ask    sta mode
         jsr GetDate
-        lda #0
-        ldx #irisT-field        ; everything from field to irisT but the date
-.z      cpx #day-field
-        bcc .c
-        cpx #rep-field
-        bcc .n
-.c      sta field,x
-.n      dex
-        bpl .z
-        sta state
-        sta sfx
-        sta sfx+1
-        sta sfxt
-        sta sfxt+1
-        sta AUDV0
-        sta AUDV1
+        jsr Clean
         ldx #4
 .w      txa
         clc
@@ -98,7 +96,25 @@ AllMid  lda #12
         sta dmend
         rts
 
-First   .byte 1, 1, 80, 1, 1, 80
+; Clean: nothing is happening, and nothing is heard. Everything from field to irisT, but the date.
+        SUBROUTINE
+Clean   lda #0
+        ldx #irisT-field
+.z      cpx #day-field
+        bcc .c
+        cpx #rep-field
+        bcc .n
+.c      sta field,x
+.n      dex
+        bpl .z
+        sta state
+        sta sfx
+        sta sfx+1
+        sta sfxt
+        sta sfxt+1
+        sta AUDV0
+        sta AUDV1
+        rts
 
 ; WhoseAt: Y = where the birthday being asked for is kept, and X = 0. GetDate: from there to day, mon, yr and eday.
         SUBROUTINE
@@ -215,13 +231,7 @@ Input   lda btnNew
         bne .on
         bit mode                ; the last page: a friend next, or the menu?
         bvs .friend
-        lda #ST_MENU
-        sta state
-        lda #1
-        sta pick
-        ldx #FX_MENU
-        jsr FarX
-        jmp .moved
+        jmp ToMenu
 .on     cmp lastpg
         beq .stop
         inc page
@@ -246,24 +256,29 @@ Input   lda btnNew
         beq .stop
         dec pick
         bne .moved              ; always
-.down   cmp #3
+.down   cmp #4
         beq .stop
         inc pick
         bne .moved              ; always
 .pick   cmp #2
-        bcc .friend
-        beq .again
-        jmp AskYou
-.again
-; your reading again
-        lda #0
+        beq .friend
+        bcc .phone
+        cmp #4
+        beq .ask
+        lda #0                  ; your reading again
         sta mode
-        jsr GetDate
+Again   jsr GetDate             ; the reading for `mode`, as it was
         ldx #FX_SUMS
         jsr FarX
         lda #SFX_MOVE
         jsr Play0
         jmp Show
+.phone  lda mode                ; the QR code: room 3
+        ora #2
+        ldy #K_MODE
+        jsr Keep
+        lda #ROOM_QR
+        sta nextroom
 .r      rts
 
         SUBROUTINE
@@ -616,7 +631,8 @@ Colours lda iris
         ora #$0C
         sta zc+Z_LINE
 .r      rts
-.menu   ldx #3                  ; the line you are on is yellow
+.menu   stx zc+Z_HEAD           ; the top line says how to choose
+        ldx #4                  ; the line you are on is yellow
 .p      lda #C_OTHER
         cpx pick
         bne .o

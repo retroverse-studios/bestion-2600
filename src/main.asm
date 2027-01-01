@@ -1,7 +1,7 @@
 ; BESTION for the Atari 2600: a birthday, and which of twelve beasts its Chinese year belongs to.
 ;
 ; Built on the lab kit (kit/KIT.md): a 3E cartridge of 2K ROM slices with 1K banks
-; of RAM. Room 0 is the title, title.inc, and room 2 is how it works, how.inc. Room 1, game.inc in slice 0, is
+; of RAM. Room 0 is the title, title.inc, and room 2 is how it works, how.inc, and room 3 a QR code, qr.inc. Room 1, game.inc in slice 0, is
 ; all the rest, with its sums and its pages in two.inc. tools/data.py makes its pictures, its words and its tables.
 
         processor 6502
@@ -16,13 +16,18 @@ SL_MENU         = 6             ; room 0: the title, and its pictures after the 
 SL_HOW          = 14            ; room 2: how it works
 SL_SAYS2        = 15            ; what it says of two people
 SL_TWO          = 16            ; the sums and the pages, two.inc
+SL_QR           = 17            ; room 3: the QR code,
+SL_QRPATH       = 18            ; and where its squares are
 ROOM_DATES      = 1
 ROOM_HOW        = 2
+ROOM_QR         = 3
 RAM_KEEP        = 2             ; the RAM bank that keeps what the next birthday would write over:
 K_DATES         = 6             ; yours and your friend's, day, month and year,
 K_BEAST         = 6             ; your beast,
 K_STEM          = 7             ; your stem,
 K_OPTS          = 8             ; and $40 if the title was set for two
+K_MODE          = 9             ; and while the QR code is on show, `mode` and 2, or 0 for a new player
+RAM_QR          = 3             ; the bank that the QR code is shown from
 W_TWO           = $FF           ; in place of a line's number: the names of two beasts
 C_GOLD          = $20
 HOW_BACK        = 0             ; where it goes back to
@@ -95,6 +100,14 @@ ZPEND
         rorg $F000
         include "two.inc"
         ECHO "slice 16, the sums and the pages:", [$F800 - *]d, "bytes free"
+
+        org SL_QR * $800
+        include "qr.inc"
+        ECHO "slice 17, the QR code:", [$F800 - *]d, "bytes free"
+
+        org SL_QRPATH * $800
+        rorg $F000
+        include "qr_path.inc"
 
         SUBROUTINE              ; the kit's local labels start afresh
         include "kit_fixed.inc"

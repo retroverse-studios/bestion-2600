@@ -1,7 +1,16 @@
-"""QR codes, as the Fortune Machines draw them. SABLON's, less the parts that carry a reading: tools/how.py uses it for
-the manual's address.
+"""QR codes, as the Fortune Machines draw them: the one that carries a reading to the web, for src/qr.inc, and the manual's
+address, for tools/how.py.
 
-Version 3 of the standard (29 by 29), with correction level M and one mask, always the same.
+    python3 tools/qr.py OUTDIR             the tables for src/qr.inc
+
+BIORON's, which is SABLON's, ESPERON's, HEXON's, ARCANON's and ASTRON's, with this cartridge's own message. Version 3 of the standard (29 by
+29), with correction level M and one mask, always the same. The link is in
+three pieces: the site in capitals, which pack small, then # and then the
+birthdays, as 17 digits, scrambled. What is after a # is never sent to the web server.
+
+The console keeps the finished code of an empty message, and turns over one
+square for each 1 in the data. path() says which square each bit belongs to, in
+the order the console makes them: a block's data, then its correction bytes.
 """
 import os, sys
 
@@ -160,5 +169,87 @@ def picture(version, g):
     return out
 
 
-# ------------------------------------------------------------------ BIORON's own
+def write(out, version, fixed, var_at, var_len):
+    """What changes is var_len bytes, from the one the fixed bits end in. The tables:
+    qr_base.inc, for the slice of src/qr.inc, and qr_path.inc, for a slice of its own."""
+    n, _, blocks, ec = SIZES[version]
+    size = sum(blocks)
+    e = empty(version)
+    whole = fixed[:len(fixed) // 8 * 8]
+    assert var_at == len(whole) // 8
+    first = [int(whole[i:i + 8], 2) for i in range(0, len(whole), 8)] + [0] * var_len
+    first += [(0xEC, 0x11)[i % 2] for i in range(size - len(first))]
+    with open(os.path.join(out, "qr_base.inc"), "w") as f:
+        f.write("; made by tools/qr.py. Do not edit.\n")
+        f.write(f"QR_N = {n}\nQR_VAR = {var_at}\nQR_VARS = {var_len}\nQR_VAR_BITS = {len(fixed) % 8}\nQR_VAR_HEAD = {int(fixed[len(fixed) // 8 * 8:] or "0", 2)}\nQR_BLOCK = {blocks[0]}\nQR_EC = {ec}\nQR_BYTES = {size + ec * len(blocks)}\n")
+        for name, t in (("QrBase", picture(version, [[e[r, c] for c in range(n)] for r in range(n)])), ("QrData", first),
+                        ("QrGen", [LOG[v] for v in generator(ec)])):
+            f.write(name + "\n")
+            bytes_(f, t)
+    with open(os.path.join(out, "qr_logs.inc"), "w") as f:
+        f.write("; made by tools/qr.py. Do not edit.\nQrExp\n")
+        bytes_(f, EXP)
+        f.write("QrLog\n")
+        bytes_(f, LOG)
+    where, bit = [], []
+    for spots in path(version):
+        for r, c in spots:
+            k, b = strip(version, c)
+            where.append(k * n + n - 1 - r)
+            bit.append(b)
+    with open(os.path.join(out, "qr_path.inc"), "w") as f:
+        f.write("; made by tools/qr.py. Do not edit.\nQrWhere\n")
+        bytes_(f, where)
+        f.write("QrBit\n")
+        bytes_(f, bit)
+
+
+def bytes_(f, data):
+    for i in range(0, len(data), 16):
+        f.write("        .byte " + ",".join(str(b) for b in data[i:i + 16]) + "\n")
+
+
+# ------------------------------------------------------------------ the scrambling, NUMERON's
+def scramble(plain, key):
+    """Three digits picked by chance, and then each one with the scrambled one before it and
+    the one three before added, less the tens. The way back is public, so this keeps a link
+    from being read at a glance. It is not a lock: whoever has the link can open it."""
+    out = list(key)
+    for v in plain:
+        out.append((v + out[-1] + out[-3]) % 10)
+    return out
+
+
+def unscramble(c):
+    return [(c[i] - c[i - 1] - c[i - 3]) % 10 for i in range(3, len(c))]
+
+
+# ------------------------------------------------------------------ BESTION's own
 SITE = "HTTPS://BESTION-2600.RETROVERSE.STUDIO/"
+VERSION = 3
+FIXED = alnum(SITE) + octets("#")
+DIGITS = 17                                     # three by chance, and two birthdays of seven
+
+
+def tables(out):
+    bits = len(FIXED) % 8 + len(digits("7" * DIGITS)) + 4
+    write(out, VERSION, FIXED, len(FIXED) // 8, (bits + 7) // 8)
+
+
+def date_digits(d):
+    """day, month, and years since 1900: 2, 2 and 3 digits. Noughts for nobody."""
+    return [int(c) for c in (f"{d.day:02d}{d.month:02d}{d.year - 1900:03d}" if d else "0000000")]
+
+
+def message(born, friend, key):
+    """Your birthday, and a friend's or None. key: three digits"""
+    return "".join(map(str, scramble(date_digits(born) + date_digits(friend), key)))
+
+
+def bestion(text):
+    assert len(text) == DIGITS
+    return code(VERSION, FIXED + digits(text))
+
+
+if __name__ == "__main__":
+    tables(sys.argv[1])

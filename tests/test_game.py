@@ -8,6 +8,7 @@ entered as a player would, and the whole wheel watched. For every year from 1900
 the RAM: the first and last days of the year, and the days on each side of the New Year and of the start of spring. The
 cartridge's sums for each must be the model's. For enough of them to meet every line it can say, every page is read.
 Then two people: every beast with every beast, and every element with every element, page by page, and the menu between.
+The QR code is compared with tools/qr.py, square by square, and after it the same menu comes back.
 Then the stick, the ways back, buttons at random, and the checks every kit cartridge owes: every frame 262
 lines, no stray read or write, the stack clear of the variables.
 """
@@ -19,9 +20,10 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(ROOT, "kit", "tools"))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import model                                    # noqa: E402
+import qr                                       # noqa: E402
 from beasts import ANIMALS, beast               # noqa: E402
 from data import INKS, MED, logo, med           # noqa: E402
-from ink import DOES, OTHER                     # noqa: E402
+from ink import DOES, OTHER, TELLS              # noqa: E402
 from font import G, uncells                     # noqa: E402
 from labtest import Lab, report                 # noqa: E402
 
@@ -37,7 +39,8 @@ FIRST, LAST = D(model.FIRST, 1, 1), D(model.LAST, 12, 31)
 DATE, SPIN, READ, MENU = 0, 2, 3, 4
 GOLD = 0x20
 WHO = ("WHEN WERE YOU BORN?", "WHEN WERE THEY BORN?")
-TITLE, DATES = 0, 1                               # the rooms
+TITLE, DATES, HOW, QR = range(4)                 # the rooms
+PHONE, FRIEND, AGAIN, ANOTHER = 1, 2, 3, 4       # the menu
 
 
 def plain(s):
@@ -188,17 +191,47 @@ class Game(Lab):
         return None if self.z("page") == len(pages) - 1 else f"{d} and {e}: a page too many"
 
     def menu(self, pick):
-        """From the last page, line `pick` of the menu, 1 to 3, and fire. -> was the menu right?"""
-        self.press(fire=True)
+        """From the last page, or the menu, line `pick` of it, 1 to 4, and fire. -> was the menu right?"""
+        if self.z("state") != MENU:
+            self.press(fire=True)
         self.until(self.drawn)
-        ok = self.z("state") == MENU and self.screen()[0] == "WHAT NEXT?" and self.screen()[3] == model.MENU and self.z("pick") == 1
+        ok = self.z("state") == MENU and self.screen()[0] == model.HOWTO and self.screen()[3] == model.MENU and self.z("pick") == 1
         for i in range(1, pick + 1):
             if i > 1:
                 self.press("D")
             self.frames(6)
-            ok = ok and [self.z("zc", self.sym["Z_LINE"] + k) for k in range(4)] == [DOES if k + 1 == i else OTHER for k in range(3)] + [DOES]
+            ok = ok and [self.z("zc", self.sym["Z_LINE"] + k) for k in range(4)] == [DOES if k + 1 == i else OTHER for k in range(4)] and self.z("zc", self.sym["Z_HEAD"]) == DOES
         self.press(fire=True)
         return ok
+
+    def phone(self, d, e=None):
+        """From the last page: the QR code, square by square against tools/qr.py, and the same menu after it. -> what is wrong, or None"""
+        self.until(self.drawn)
+        was = self.screen()
+        if not self.menu(PHONE):
+            return f"{d} and {e}: the menu, before the code"
+        self.until(lambda: self.z("room") == QR and not self.z("clearing") and self.z("qready") and self.z("qstep") == self.sym["QS_DONE"], 300)
+        self.frames(3)
+        n = qr.SIZES[qr.VERSION][0]
+        shown, found = bytes(self.m.e3ram[self.sym["RAM_QR"]][:6 * n]), ""
+        for spots in qr.path(qr.VERSION):           # the bits, off the picture
+            for y, x in spots:
+                k, bit = qr.strip(qr.VERSION, x)
+                found += str(int(bool(shown[k * n + n - 1 - y] & bit) ^ ((y + x) % 2 == 0)))
+        key = [int(ch) for ch in f"{int(found[len(qr.FIXED) + 14:][:10], 2):03d}"]
+        self.link = qr.message(d, e, key)
+        if shown != bytes(qr.picture(qr.VERSION, qr.bestion(self.link))):
+            return f"the QR code for {d} and {e}"
+        self.press(**({"fire": True} if self.n % 2 else {"select": True}))
+        self.until(lambda: self.z("room") == DATES and not self.z("clearing") and self.z("state") == MENU)
+        self.until(self.drawn)
+        self.frames(12)
+        now = self.screen()
+        if now != (model.HOWTO, was[1], was[2], model.MENU):
+            return f"{d} and {e}, after the code: {now}"
+        return None
+
+    link = None
 
     def friend(self):
         """Until a friend's birthday is asked for."""
@@ -245,7 +278,9 @@ def played(d):
     for i in range(1, n):
         g.press(fire=True)
         bad = bad or (g.z("page") != i)
-    menu = g.menu(3)
+    phone = g.phone(d)
+    out.append((phone is None, f"{d}: the QR code, and back to the menu" + (f"; NOT: {phone}" if phone else "")))
+    menu = g.menu(ANOTHER)
     g.ask()
     out.append((menu and not bad and g.day() == d and g.screen()[0] == WHO[0], f"{d}: fire turns the pages, and after the last is the menu, which asks again, with the same birthday"))
     g.finish(fin := [])
@@ -288,14 +323,14 @@ def pairs(first):
     for b in range(12):
         # elements go round by fives while the beasts go by twelves, so that twelve friends meet all those there can be
         e = D(next(y for y in range(1901 + b * 12, 2100) if (y - 4) % 12 == b and (y - 4) % 10 // 2 == (b // 2 + first) % 5), 6, 15)
-        if not g.menu(1) or not g.friend():
+        if not g.menu(FRIEND) or not g.friend():
             bad.append(f"{d}: the menu, before {e}")
         g.given(e)
         bad += [s for s in [g.sums(e)] if s]
         g.land()
-        bad += [s for s in [g.reading_two(d, e)] if s]
+        bad += [s for s in [g.reading_two(d, e), g.phone(d, e) if b % 3 == first % 3 else None] if s]
         met.add((model.element(model.year_of(d)), model.element(model.year_of(e))))
-    if not g.menu(2):
+    if not g.menu(AGAIN):
         bad.append("the menu, at the end")
     bad += [s for s in [g.reading(d)] if s]             # yours again, every page
     g.finish(fin := [])
@@ -311,7 +346,7 @@ def elements(mine):
     bad += [b for b in [g.reading(d)] if b]
     for k in range(5):
         e = D(1985 + k * 2, 6, 15)
-        g.menu(1), g.friend()
+        g.menu(FRIEND), g.friend()
         g.given(e)
         g.land()
         bad += [s for s in [g.reading_two(d, e)] if s]
@@ -356,7 +391,7 @@ def together(_):
         g.press("L")
         bad = bad or g.z("page") != i
     g.press("R"), g.press("R")
-    out.append((not bad and g.menu(1) and g.friend() and g.day() == b, "back with the stick, and then another friend, from the last one's birthday"))
+    out.append((not bad and g.menu(FRIEND) and g.friend() and g.day() == b, "back with the stick, and then another friend, from the last one's birthday"))
     g.press(select=True)
     g.until(lambda: g.z("state") == DATE and g.z("dl") == 0 and g.screen()[0] == WHO[0])
     out.append((g.day() == a, "SELECT, while a friend's is asked for: yours"))
@@ -373,12 +408,22 @@ def together(_):
     g.until(g.drawn)
     g.press("U")
     top = g.z("pick")
-    for _ in range(4):
+    for _ in range(5):
         g.press("D")
-    out.append(((top, g.z("pick")) == (1, 3), "the menu stops at each end"))
+    out.append(((top, g.z("pick")) == (1, 4), "the menu stops at each end"))
     g.press(fire=True)
     g.ask()
     out.append((g.day() == a, "another birthday, from yours"))
+    g.poke(a)
+    g.land()
+    g.reading(a)
+    bad = g.phone(a)
+    g.menu(PHONE)
+    g.until(lambda: g.z("room") == QR and g.z("qready"))
+    g.press(reset=True)
+    g.until(lambda: g.z("room") == TITLE)
+    g.ask()
+    out.append((not bad and g.screen()[0] == WHO[0] and g.day() == D(1980, 1, 1), "RESET, from the QR code: the title, and then somebody new"))
     g.finish(fin := [])
     return out, fin, g.n
 

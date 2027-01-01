@@ -25,22 +25,33 @@ $(GEN)/how_pic.inc: tools/how.py tools/qr.py tools/font.py words/how.txt
 	@mkdir -p $(GEN)
 	$(PY) tools/how.py $@
 
-$(ROM): $(SRC) $(GEN)/font.inc $(GEN)/words.inc $(GEN)/title_say.inc $(GEN)/how_pic.inc
+$(GEN)/qr_base.inc: tools/qr.py
+	@mkdir -p $(GEN)
+	$(PY) tools/qr.py $(GEN)
+
+$(ROM): $(SRC) $(GEN)/qr_base.inc $(GEN)/font.inc $(GEN)/words.inc $(GEN)/title_say.inc $(GEN)/how_pic.inc
 	dasm src/main.asm -Isrc -I$(KIT)/src -I$(GEN) -I$(DASM_INC) -f3 -v0 -o$@ -lbuild/$(NAME).lst -sbuild/$(NAME).sym
 	@size=$$(wc -c < $@); if [ $$size -ne 65536 ]; then echo "FAIL: ROM is $$size bytes, not 65536"; exit 1; fi
 
 # `make -j2 test` runs the two small ones together, and then the big one, which uses every processor by itself.
 TESTS := how title game
-test: $(TESTS:%=test-%)
+DATA := site/report/data.js
+$(DATA): tools/web_data.py tools/model.py tools/qr.py tools/beasts.py tools/newyears.txt words/beasts.txt words/two.txt
+	$(PY) tools/web_data.py $@
+test: $(TESTS:%=test-%) test-report
 	$(PY) $(KIT)/tools/vendor.py --check .
 test-game: | test-how test-title
 $(TESTS:%=test-%): test-%: $(ROM)
 	$(PY) tests/test_$*.py
 
+# The web page's readings. Needs Node.
+test-report: $(ROM) $(DATA)
+	node tests/test_report.mjs
+
 # The copy that Switchbox plays. Test first, and commit it.
 site/$(NAME).bin: $(ROM)
 	cp $< $@
-site: site/$(NAME).bin
+site: site/$(NAME).bin $(DATA)
 
-.PHONY: all site test $(TESTS:%=test-%)
+.PHONY: all site test test-report $(TESTS:%=test-%)
 .DELETE_ON_ERROR:

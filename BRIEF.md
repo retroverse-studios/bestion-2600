@@ -34,10 +34,14 @@ Tradition also has six pairs that do each other harm, such as the Rat and the Go
 
 The elements go round too. Each feeds the next, wood, fire, earth, metal, water, and keeps the one after that in check.
 
+## On a phone
+
+A reading goes to a phone as a QR code with two birthdays in it, or one and noughts. The page works out the rest. It is a paper placemat, because the cartridge says that placemats get the date wrong, and this one does not. It has room for what the cartridge leaves out: the day your year began and ended, its two Chinese characters and its place in the round of sixty, your friends, pair and opposite on the wheel, and eight years of your beast with their dates.
+
 ## Still to come, on the cartridge
 
 - What this year is like for you, from its beast and yours.
-- The family's other parts: three readers, a QR code to a phone, a manual, a page and a box.
+- The family's other parts: three readers, a manual, a page and a box.
 
 ## For the big version
 
@@ -53,4 +57,5 @@ The readings joke about the player and never about the tradition. Somebody who g
 - The dates: worked out with the Swiss Ephemeris, and 24 years compared with the [Hong Kong Observatory](https://www.hko.gov.hk/en/gts/time/conversion.htm) on 2027-01-01.
 - The race: [Wikipedia, Chinese zodiac](https://en.wikipedia.org/wiki/Chinese_zodiac). It gives one telling of several.
 - The friends, the clashes and the six pairs: [a table in Chinese](https://vocus.cc/article/6b2e704cfd8978000164c39c) that gives all three, and the harms, and says how each is made. [Your Chinese Astrology](https://www.yourchineseastrology.com/zodiac/compatibility/4trines/) has the groups of friends. Read on 2027-01-01.
+- The sixty names, in characters and in pinyin, and their order: [Wikipedia, Sexagenary cycle](https://en.wikipedia.org/wiki/Sexagenary_cycle). A program compared all sixty on 2027-01-01.
 - Which element feeds which, and which keeps which in check: [Wikipedia, Wuxing](https://en.wikipedia.org/wiki/Wuxing_(Chinese_philosophy)).

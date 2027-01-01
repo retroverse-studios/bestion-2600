@@ -155,6 +155,23 @@ Peek    ldx dslice
         lda (sptr),y
         jmp NuBack
 
+; The QR code's: what must run while its bank of RAM is in the window. SABLON's.
+;   QrPut   A to the RAM at wp, and Y        QrTurn  the dots qmask of byte X, turned over
+;   QrShow  the kernel, in the RAM
+QrPut   ldx #RAM_QR
+        stx $3E
+        sta (wp),y
+        jmp NuBack
+QrTurn  lda #RAM_QR
+        sta $3E
+        lda $F000,x
+        eor qmask
+        sta $F000+WOFF,x
+        jmp NuBack
+QrShow  lda #RAM_QR
+        sta $3E
+        jmp $F100               ; QrKern's copy
+
 ; Keep: A to byte Y of the bank that keeps things. Kept: and back. Both keep X and Y.
         SUBROUTINE
 Keep    stx low

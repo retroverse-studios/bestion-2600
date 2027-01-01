@@ -23,3 +23,7 @@
 **A sum that lost its day.** The sums had to move to another part of the cartridge to make room, and on the way they lost the day of the month. Two people read perfectly, because those tests used June, where the New Year cannot matter. The older test of every New Year caught it at once.
 
 **On the shelf.** Michael asked for it in The Fortune Machines drawer at Switchbox, where anybody can play it in the browser. The words have still not been read by somebody who grew up with the twelve beasts.
+
+**To a phone.** Michael asked whether it would have the full reading by QR code, as the others do. It has now. The code carries two birthdays, and the page works out everything else. The cartridge jokes that placemats get the date wrong, so the page is a paper placemat with the right dates. It is red and gold on cream with a scalloped edge, and your beast is lit on a wheel of twelve.
+
+**Inside out.** The first scallops curved the wrong way, half the words were dark brown on black, and it printed on two sheets, the second with nothing on it but a border. All three took one look to see, and no test had noticed.

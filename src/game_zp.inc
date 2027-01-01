@@ -46,7 +46,7 @@ flags   ds 1                    ; bit 0: born before that year's New Year. Bit 1
 cyr     ds 1                    ; the Chinese year, less 1875
 spin    ds 1                    ; how many beasts are still to go by
 lastpg  = spin                  ; and after that, the last page there is
-pick    = w                     ; the line of the menu, 1 to 3
+pick    = w                     ; the line of the menu, 1 to 4
 page    ds 1                    ; of the reading. While the wheel is made ready: how far that has got
 ; What is on the screen, or soon will be.
 lw      ds 5                    ; each small line's number in its slice,
@@ -54,3 +54,12 @@ ls      ds 3                    ; and for lines 1 to 3 the slice. 0 and 4 are al
 mc      ds 12                   ; the middle line, by MED_ORDER in tools/data.py
 mode    ds 1                    ; whose it is. Bit 0: your friend's. 7: both of you are on show. 6: your friend comes after the first page
 buf     ds 12                   ; half a line of words being made
+; The QR code's, over the colours and the words: room 1 sets them all up again.
+qec     = zc                    ; 26: the correction bytes, over `state` too; before that, the message's digits
+qstep   = mc                    ; what to do next
+qi      = mc+1                  ; how far it has got
+qready  = mc+2                  ; 1: there is a code to show
+qk      = mc+3                  ; the byte of the message
+qb      = mc+4                  ; and its bits, as they go
+qmask   = mc+5                  ; the dots of a byte to turn over
+qv      = mc+6                  ; QR_VARS of them: the bytes that change

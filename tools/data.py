@@ -56,7 +56,7 @@ PAW = ["..#.#...", "..#.#...", "#..#..#.", "#.###.#.", "..###...", ".#####..", "
 GENERAL = [
     ("BLANK", ""), ("BORN", "WHEN WERE YOU BORN?"), ("HELP1", "UP, DOWN  CHANGE IT"), ("HELP2", "LEFT, RIGHT  MOVE"),
     ("HELP3", "FIRE  GO ON"), ("ON", model.ON), ("NEXT", model.NEXT), ("SOON", model.SOON), ("FRIEND", "WHEN WERE THEY BORN?"),
-    ("WHAT", "WHAT NEXT?"), *((f"MENU{i + 1}", x) for i, x in enumerate(model.MENU)), ("CAME", model.CAME), ("COUNT", model.COUNT),
+    ("WHAT", model.HOWTO), *((f"MENU{i + 1}", x) for i, x in enumerate(model.MENU)), ("CAME", model.CAME), ("COUNT", model.COUNT),
     *((f"SPRING{d}", model.spring_on(datetime.date(2000, 2, d))) for d in (3, 4, 5)), ("YEAR", "0000: THE YEAR OF THE"),
 ]
 SAYS0 = [x for a in ANIMALS for x in model.WORDS[a]] + [model.would_be(a) for a in ANIMALS]
