@@ -33,3 +33,7 @@
 **Catching thieves.** The oldest lists of the twelve animals are not about birthdays. They are for finding whoever stole your things: each day had an animal, and it told you what the thief looked like.
 
 **1985.** The New Year comes back to nearly the same date every nineteen years. In two centuries it fails for one year, 1985, which was already our example of a placemat getting it wrong. We had picked it before we knew.
+
+**What is it?** Michael asked what the placemat joke meant. In America, Chinese restaurants put the twelve animals on paper mats, and we had built a title line, a warning and a whole web page on that. The joke meant nothing to Michael, who also pointed out that nothing said "Chinese horoscope". The title says it now, PLACEMATS SAY OX is SOME LISTS SAY OX, and the mat is one paragraph in the manual's history.
+
+**Beasts.** Michael asked if the name was offensive. The name is an old French word for a small animal. But in Chinese it is a strong insult to call somebody a beast, and our words said "which beast you are". They say animal now.

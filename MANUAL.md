@@ -1,13 +1,13 @@
 # BESTION: the manual
 
-The twelve beasts of the Chinese years, for the Atari 2600. Give it your birthday, and a wheel of years goes round and stops at yours. Then it tells you which beast you are, what you are good at, and what to say to a restaurant placemat.
+Your Chinese horoscope, for the Atari 2600. Every Chinese year has an animal, from the Rat to the Pig. Give it your birthday, and a wheel of years goes round and stops at yours. Then it tells you which animal you are, what you are good at, and what to say to somebody who tells you it is another.
 
-**It is for fun.** The dates are right, and the beasts are an old tradition. There is no scientific evidence that the year you were born in tells anybody anything about you, and nothing here predicts anything.
+**It is for fun.** The dates are right, and the animals are an old tradition. There is no scientific evidence that the year you were born in tells anybody anything about you, and nothing here predicts anything.
 
 ## Switch it on
 
 <div class="pair">
-<img src="site/img/m-title.png" alt="The title screen: BESTION over a red machine with round ears. Its face is a beast's, in the middle of a wheel. THE TWELVE BEASTS. FIRE: DROP A COIN">
+<img src="site/img/m-title.png" alt="The title screen: BESTION over a red machine with round ears. Its face is an animal's, in the middle of a wheel. YOUR CHINESE HOROSCOPE. FIRE: DROP A COIN">
 <img src="site/img/m-title2.png" alt="The same machine, with YOU AND A FRIEND. LEFT: JUST YOU">
 </div>
 
@@ -53,35 +53,35 @@ Plug a joystick into the left port and turn the console on. Left and right choos
 <img src="site/img/m-wheel.png" alt="The year 1974 over the face of a tiger, with three stripes on its forehead">
 </div>
 
-Put in your birthday, any date from 1900 to 2099. Twenty-five years go by, a beast for each, slower and slower, and the last one is yours.
+Put in your birthday, any date from 1900 to 2099. Twenty-five years go by, an animal for each, slower and slower, and the last one is yours.
 
 The pictures in this manual use the birthday that is usually given for the console itself, 11 September 1977. That makes it a Snake.
 
-## Read your beast
+## Read your animal
 
 <div class="pair">
 <img src="site/img/m-beast.png" alt="1977: THE YEAR OF THE SNAKE, over a coiled snake. FIRE, YIN. NEW YEAR WAS ON 18 FEB">
 <img src="site/img/m-p1.png" alt="The snake again. YOU WAIT, YOU LOOK, AND THEN YOU MOVE ONCE. IT IS USUALLY ENOUGH">
 </div>
 
-The first page has your beast, your **element**, and the day the Chinese New Year fell in the year you were born. The next pages say what you are good at, what gets you into trouble, and something about your element.
+The first page has your animal, your **element**, and the day the Chinese New Year fell in the year you were born. The next pages say what you are good at, what gets you into trouble, and something about your element.
 
-- **The beast** changes every year. There are twelve: Rat, Ox, Tiger, Rabbit, Dragon, Snake, Horse, Goat, Monkey, Rooster, Dog, Pig. Then it is the Rat's turn again.
+- **The animal** changes every year. There are twelve: Rat, Ox, Tiger, Rabbit, Dragon, Snake, Horse, Goat, Monkey, Rooster, Dog, Pig. Then it is the Rat's turn again.
 - **The element** changes every two years. There are five: wood, fire, earth, metal, water.
 - **Yang and yin** take turns. The first year of each element is yang, and the second is yin.
 
-Beast and element together come round once in **sixty** years. So your sixtieth birthday falls in a year with the same two as the one you were born in, unless you were born right beside a New Year.
+Animal and element together come round once in **sixty** years. So your sixtieth birthday falls in a year with the same two as the one you were born in, unless you were born right beside a New Year.
 
-### Arguing with a placemat
+### When a list says something else
 
 <div class="pair">
-<img src="site/img/m-mat.png" alt="1984: THE YEAR OF THE RAT, over a green rat. WOOD, YANG. PLACEMATS SAY OX">
+<img src="site/img/m-mat.png" alt="1984: THE YEAR OF THE RAT, over a green rat. WOOD, YANG. SOME LISTS SAY OX">
 <img src="site/img/m-rat4.png" alt="The rat again. NEW YEAR WAS ON 20 FEB. YOU CAME BEFORE IT, SO YOU ARE NOT AN OX">
 </div>
 
-A Chinese year does not begin on 1 January. It begins at the New Year, which is on a different day each time, between 21 January and 20 February. A placemat in a restaurant usually gives one number for a year, and leaves that out.
+A Chinese year does not begin on 1 January. It begins at the New Year, which is on a different day each time, between 21 January and 20 February. Many lists of the animals give one number for a year, and leave that out.
 
-So somebody born on 5 February 1985 looks at the placemat, finds 1985, and reads about the Ox. But the New Year was not until 20 February. They were born at the end of the year before, and they are a Rat.
+So somebody born on 5 February 1985 looks at a list, finds 1985, and reads about the Ox. But the New Year was not until 20 February. They were born at the end of the year before, and they are a Rat.
 
 It happens to about **one birthday in ten**. If yours is one of them, the cartridge says so on the first page, and explains it on a page of its own.
 
@@ -90,7 +90,7 @@ It happens to about **one birthday in ten**. If yours is one of them, the cartri
 <img src="site/img/m-p3.png" alt="The snake. YOUR ELEMENT IS FIRE. IT IS WARM, AND QUICK. WOOD FEEDS IT">
 </div>
 
-**Some start in spring.** There are two ways to count. Most people change the beast at the New Year, and so does this cartridge. Some astrologers change it at the start of spring, which goes by the Sun and comes between 3 and 5 February. For about one birthday in fifty the two ways give different beasts. Then there is a page that says so, and you may take your pick.
+**Some start in spring.** There are two ways to count. Most people change the animal at the New Year, and so does this cartridge. Some astrologers change it at the start of spring, which goes by the Sun and comes between 3 and 5 February. For about one birthday in fifty the two ways give different animals. Then there is a page that says so, and you may take your pick.
 
 ## What next?
 
@@ -108,15 +108,15 @@ After the last page, up and down choose and fire goes.
 
 ## Send it to your phone
 
-Point a phone's camera at the code and open the link. Your reading is there as a paper placemat, with the right dates. It has what the cartridge has no room for: the twelve beasts on a wheel with your friends marked, the day your year began and the day it ended, its two Chinese characters, and eight years of your beast. You can save it, or print it on one sheet and put a plate on it.
+Point a phone's camera at the code and open the link. Your whole horoscope is there, laid out to print. It has what the cartridge has no room for: the twelve animals on a wheel with your friends marked, the day your year began and the day it ended, its two Chinese characters, and eight years of your animal. You can save it, or print it on one sheet.
 
-<img class="wide" src="site/img/m-placemat.png" alt="A cream placemat with a red border. A snake at the left and a monkey at the right, each with its dates, and a wheel of twelve beasts between them with a line joining the two">
+<img class="wide" src="site/img/m-placemat.png" alt="A cream page with a red border. A snake at the left and a monkey at the right, each with its dates, and a wheel of twelve animals between them with a line joining the two">
 
 The code holds the web address and the birthdays. They come after a # in the link, and a browser does not send that part to the web site, so no server gets them. They are scrambled, so nobody reads them at a glance, but whoever has the link can open it. It has your birthday in it, and your friend's if there is one. Only send it to somebody you would tell.
 
 If the camera will not take it, stand back a little, and turn the brightness of the television down. Fire takes the television back to the menu.
 
-You can also [make a placemat on the page](https://bestion-2600.retroverse.studio/report.html#make), without the cartridge.
+You can also [make a horoscope on the page](https://bestion-2600.retroverse.studio/report.html#make), without the cartridge.
 
 ## You and a friend
 
@@ -125,11 +125,11 @@ You can also [make a placemat on the page](https://bestion-2600.retroverse.studi
 <img src="site/img/m-two.png" alt="SNAKE AND MONKEY: A FINE PAIR. The two stand side by side. THERE ARE SIX PAIRS ON THE WHEEL, AND YOU ARE ONE. TRADITION APPROVES">
 </div>
 
-Push right on the title, or choose it from the menu. The wheel turns once for each of you. Then the two beasts stand side by side, and what matters is how far apart they are on the wheel.
+Push right on the title, or choose it from the menu. The wheel turns once for each of you. Then the two animals stand side by side, and what matters is how far apart they are on the wheel.
 
 | On the wheel | The cartridge says | Out of twelve friends |
 | --- | --- | --- |
-| The same place | SAME BEAST | 1 |
+| The same place | SAME ANIMAL | 1 |
 | Four steps apart, either way | GOOD FRIENDS | 2 |
 | One of the six pairs | A FINE PAIR | 1 |
 | Six steps, straight across | OPPOSITES, who clash | 1 |
@@ -172,12 +172,12 @@ It is not advice about anybody. If you are opposites and you have been married f
 You do not need the cartridge. You need one division and the table of New Years.
 
 1. Start with the year you were born. If your birthday is **before** that year's New Year, take one off. If it is on the day or after it, leave it alone.
-2. Divide by 12. The **remainder** is your beast.
+2. Divide by 12. The **remainder** is your animal.
 3. The **last digit** is your element.
 
 <!-- remainders -->
 
-| Left over | Beast | Left over | Beast |
+| Left over | Animal | Left over | Animal |
 | --- | --- | --- | --- |
 | 0 | **Monkey** | 6 | **Tiger** |
 | 1 | **Rooster** | 7 | **Rabbit** |
@@ -237,7 +237,7 @@ The decade is at the left and the last digit is along the top.
 
 ### Two things to find in the table
 
-- **Every nineteen years it comes back.** Find your own New Year and go down nineteen years. It is the same date, or a day either side of it. Nineteen years is very nearly 235 New Moons, which is why. From 1900 to 2099 it fails for just one year, and that year is 1985, the one in the story about the placemat. It is a month late.
+- **Every nineteen years it comes back.** Find your own New Year and go down nineteen years. It is the same date, or a day either side of it. Nineteen years is very nearly 235 New Moons, which is why. From 1900 to 2099 it fails for just one year, and that year is 1985, the one in the example above. It is a month late.
 - **It never jumps by a little.** From one year to the next the New Year comes about eleven days earlier, or about nineteen days later. Twelve New Moons are too short for a year and thirteen are too long, so the calendar puts in an extra month every two or three years to catch up with the Sun.
 
 ## Where it comes from
@@ -260,7 +260,7 @@ Those lists are nearly ours, and not quite. The one from Fangmatan has an insect
 
 **Other wheels.** Vietnam has a Buffalo for the Ox and a Cat for the Rabbit. People often say that it is because the Chinese name for the Rabbit's place sounds like the Vietnamese word for a cat, and nobody is sure. The Goat is a Sheep in many books, because the Chinese word, 羊, means both.
 
-**The placemat.** You know the one: red and white paper, the animals round the edge, soy sauce on the Dragon. It has been in American Chinese restaurants for decades. We looked for whoever made the first one, and did not find them.
+**The placemat.** In America, many Chinese restaurants put the twelve animals on a paper mat under your plate. The phone page is drawn to look like one. We looked for whoever made the first, and did not find them.
 
 ### Where the dates come from
 
@@ -270,29 +270,29 @@ A program worked out all 200 from the positions of the Sun and the Moon. We comp
 
 ### Which parts are tradition, and which are ours
 
-- **Tradition:** the twelve beasts and their order, the elements, yang and yin, the round of sixty, who is friends with whom, the six pairs, and who clashes.
+- **Tradition:** the twelve animals and their order, the elements, yang and yin, the round of sixty, who is friends with whom, the six pairs, and who clashes.
 - **From the story:** the Rat on the Ox's back, the rain, the stones, the raft and the nap.
 - **Ours:** everything else that the cartridge says about you, and all of the advice. So are the wheel and the twelve pictures. UP TO YOU is ours too. Tradition has more to say about some of those, such as six pairs that do each other harm, and we left that out.
 
-If you grew up with the twelve beasts and something here is wrong, or is not how your family tells it, we would like to know. The end of this manual says how.
+If you grew up with the twelve animals and something here is wrong, or is not how your family tells it, we would like to know. The end of this manual says how.
 
 ## If something seems wrong
 
 - **The picture is there but nothing happens.** The joystick belongs in the left port.
 - **It went back to the title.** Nobody had touched anything for two minutes.
-- **The placemat says something else.** See above. Show it the date.
-- **It is not the beast you have always been.** If you were born in January or February, look in the table of New Years. If your family goes by the start of spring, they may be counting another way.
+- **A list or a website says something else.** It may go by the year alone. See "When a list says something else".
+- **It is not the animal you have always been.** If you were born in January or February, look in the table of New Years. If your family goes by the start of spring, they may be counting another way.
 - **You were born on the day of the New Year, a long way from China.** The New Year comes by the time in China, where it may have been the next day already. The cartridge goes by the date you put in.
 - **It will not run in an emulator or on a flash cartridge.** BESTION is a 64K cartridge of the type called 3E. If the type is not found by itself, choose 3E. In Stella: `stella -bs 3E bestion.bin`. Some flash cartridges want the file's name to end in `.3e`.
 - **In Stella,** the arrow keys are the stick, Space is fire and F2 is RESET. On a Mac laptop hold Fn as well.
 
 ## About this cartridge
 
-BESTION is made by RetroVerse Studios with the help of generative AI models, under the direction of Michael Borck. The models wrote the program, its tests, the words and this manual, drew the twelve beasts and the title picture, and painted the cabinet on the web page. Michael asked whether there should be a Chinese horoscope, and whether it should be a machine of its own. He chose its name, asked for the Atari version first, and played the first cartridge. [How AI was used](AI-USE.md) has the full account.
+BESTION is made by RetroVerse Studios with the help of generative AI models, under the direction of Michael Borck. The models wrote the program, its tests, the words and this manual, drew the twelve animals and the title picture, and painted the cabinet on the web page. Michael asked whether there should be a Chinese horoscope, and whether it should be a machine of its own. He chose its name, asked for the Atari version first, and played the first cartridge. [How AI was used](AI-USE.md) has the full account.
 
-Michael checks the work by playing it, and does not review the code line by line. Automated checks do that job: they play the cartridge with the stick, and compare the days on each side of every New Year, every page and every pair of beasts with the same sums done another way.
+Michael checks the work by playing it, and does not review the code line by line. Automated checks do that job: they play the cartridge with the stick, and compare the days on each side of every New Year, every page and every pair of animals with the same sums done another way.
 
-The twelve beasts are Chinese, and many centuries old. The methods behind the picture were worked out by the programmers of the Atari 2600 scene over many years.
+The twelve animals are Chinese, and many centuries old. The methods behind the picture were worked out by the programmers of the Atari 2600 scene over many years.
 
 BESTION is one of [the Fortune Machines](https://fortune.retroverse.studio/), with [NUMERON](https://numeron-2600.retroverse.studio/), [ASTRON](https://astron-2600.retroverse.studio/), [ARCANON](https://arcanon-2600.retroverse.studio/), [HEXON](https://hexon-2600.retroverse.studio/), [ESPERON](https://esperon-2600.retroverse.studio/), [RUNON](https://runon-2600.retroverse.studio/), [SABLON](https://sablon-2600.retroverse.studio/) and [BIORON](https://bioron-2600.retroverse.studio/). More of our 2600 work is at [2600.retroverse.studio](https://2600.retroverse.studio/) and [worlds.retroverse.studio](https://worlds.retroverse.studio/), and the book [*Design the Game, Direct the AI*](https://michael-borck.github.io/design-the-game-direct-ai/) says how we work.
 

@@ -95,7 +95,7 @@ HUE += [0x36, 0x38, 0x46, 0x48, 0x4A, 0x4A, 0x4A, 0x48, 0x48, 0x46, 0x46, 0x36] 
 
 SCENE = 6                                       # the first zone under the name: once the coin is in, a rainbow runs through these
 # The two lines of words: white tells, over yellow for what the stick and fire do.
-SAY = [("THE TWELVE BEASTS", "FIRE: DROP A COIN"), ("JUST YOU", "RIGHT: YOU AND A FRIEND"), ("NEVER TRUST A PLACEMAT", "DOWN: HOW IT WORKS"), ("IT IS ONLY FOR FUN.", "FIRE: DROP A COIN")]
+SAY = [("YOUR CHINESE HOROSCOPE", "FIRE: DROP A COIN"), ("JUST YOU", "RIGHT: YOU AND A FRIEND"), ("THE TWELVE ANIMALS", "DOWN: HOW IT WORKS"), ("IT IS ONLY FOR FUN.", "FIRE: DROP A COIN")]
 TWO = ("YOU AND A FRIEND", "LEFT: JUST YOU")    # in place of the second pair, when it is for two
 AFTER = [(8, 9), (9, 6), (10, 6), (11, 7), (0, 10), (12, 8), (13, 8), (14, 16)]     # after fire: a picture, and frames of it
 SPIN = 6                                        # frames of each picture before that

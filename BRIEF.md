@@ -19,7 +19,7 @@ Turn the wheel. A birthday goes in, 25 years go by, slower and slower, and it st
 
 ## In the first cartridge
 
-The birthday, the wheel, what the beast is good at, what gets it into trouble, its element, and what to say to a placemat. Then a title screen, a page on how it works and the words that say it is for fun.
+The birthday, the wheel, what the beast is good at, what gets it into trouble, its element, and what to say when a list of years says something else. Then a title screen, a page on how it works and the words that say it is for fun.
 
 ## Two people
 
@@ -36,7 +36,7 @@ The elements go round too. Each feeds the next, wood, fire, earth, metal, water,
 
 ## On a phone
 
-A reading goes to a phone as a QR code with two birthdays in it, or one and noughts. The page works out the rest. It is a paper placemat, because the cartridge says that placemats get the date wrong, and this one does not. It has room for what the cartridge leaves out: the day your year began and ended, its two Chinese characters and its place in the round of sixty, your friends, pair and opposite on the wheel, and eight years of your beast with their dates.
+A reading goes to a phone as a QR code with two birthdays in it, or one and noughts. The page works out the rest. It looks like the paper placemats of American Chinese restaurants, and it does not say so, because nobody who has not seen one would know what it meant. It has room for what the cartridge leaves out: the day your year began and ended, its two Chinese characters and its place in the round of sixty, your friends, pair and opposite on the wheel, and eight years of your beast with their dates.
 
 ## Still to come, on the cartridge
 
@@ -60,3 +60,8 @@ The readings joke about the player and never about the tradition. Somebody who g
 - The sixty names, in characters and in pinyin, and their order: [Wikipedia, Sexagenary cycle](https://en.wikipedia.org/wiki/Sexagenary_cycle). A program compared all sixty on 2027-01-01.
 - The old lists of the animals, the thieves and Wang Chong: [Chinese Wikipedia](https://zh.wikipedia.org/wiki/生肖), which quotes the scholars, and Wang Chong's own chapters [14](https://zh.wikisource.org/wiki/論衡/14) and [66](https://zh.wikisource.org/wiki/論衡/66). Read on 2027-01-01.
 - Which element feeds which, and which keeps which in check: [Wikipedia, Wuxing](https://en.wikipedia.org/wiki/Wuxing_(Chinese_philosophy)).
+
+## Words for it
+
+- **It says "Chinese horoscope" first.** The title screen, the manual and the web pages all do. Michael did not get the joke about placemats, and was right that nothing on the screen said what this was.
+- **A person's sign is an animal, and never a beast.** In Chinese, to call somebody a beast (禽獸 or 畜生) is a strong insult. The name stays. *Bestion* is an old French word for a small animal.

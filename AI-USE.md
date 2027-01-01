@@ -9,8 +9,8 @@ BESTION is made with the help of generative AI models. This page says what they 
 - **The cartridge.** Designed the wheel and the pages, and wrote the 6502 assembly code, the Python programs that make its tables and pictures, and the sounds. The date page and the way the screen is drawn come from BIORON and NUMERON, two cartridges of this studio made in the same way.
 - **The pictures.** Drew the twelve heads, in code.
 - **The title.** Drew the machine with a beast's ears and a wheel for a face, in code, and wrote the page about how it works.
-- **The readings.** Wrote them all, and looked up which beasts are friends, pairs and opposites.
-- **The QR code and the placemat.** Wrote the code that draws the QR code, which comes from BIORON, and designed and wrote the web page it opens.
+- **The readings.** Wrote them all, and looked up which animals are friends, pairs and opposites.
+- **The QR code and the phone page.** Wrote the code that draws the QR code, which comes from BIORON, and designed and wrote the web page it opens.
 - **The manual.** Wrote it, looked up the history in it, took its pictures from the cartridge, and wrote the program that makes its tables.
 - **The tests.** Wrote the model of the sums and the program that plays the cartridge and checks it.
 - **The page.** Wrote the words, the HTML, the styles and the script. An image model painted the cabinet and the dust sheet, from descriptions that a language model wrote. A program put the cartridge's twelve animals on the wheel.
@@ -18,13 +18,13 @@ BESTION is made with the help of generative AI models. This page says what they 
 
 ## What I did
 
-I asked whether ASTRON should have a Chinese horoscope, or whether that should be an app of its own. I chose the name from three. I asked for the Atari 2600 version first and the big one after it, as we did with others in the family. I asked for a page for each that says it is coming. I played the first cartridge, and the wheel felt right.
+I asked whether ASTRON should have a Chinese horoscope, or whether that should be an app of its own. I chose the name from three. I asked for the Atari 2600 version first and the big one after it, as we did with others in the family. I asked for a page for each that says it is coming. I played the first cartridge, and the wheel felt right. I did not get its joke about restaurant placemats, and saw that nothing on it said "Chinese horoscope", so the words were changed. I also asked whether the name could offend.
 
 I have followed the Atari 2600 scene for years and I am not an expert on this machine. The people who worked out how to program it are.
 
 ## What AI did not make
 
-The twelve beasts, the five elements and the calendar are Chinese, and many centuries old. So is the story of the race across the river, which the readings borrow from. The dates come from the [Swiss Ephemeris](https://www.astro.com/swisseph/), by Dieter Koch and Alois Treindl, through ASTRON, and were compared with the calendar of the [Hong Kong Observatory](https://www.hko.gov.hk/en/gts/time/conversion.htm). The lab kit under the cartridge is this studio's own, made in the same way. dasm assembles the code, and Pillow draws the pictures. The fonts on the page are Limelight, by Eben Sorkin, and Alegreya Sans, by Juan Pablo del Peral.
+The twelve animals, the five elements and the calendar are Chinese, and many centuries old. So is the story of the race across the river, which the readings borrow from. The dates come from the [Swiss Ephemeris](https://www.astro.com/swisseph/), by Dieter Koch and Alois Treindl, through ASTRON, and were compared with the calendar of the [Hong Kong Observatory](https://www.hko.gov.hk/en/gts/time/conversion.htm). The lab kit under the cartridge is this studio's own, made in the same way. dasm assembles the code, and Pillow draws the pictures. The fonts on the page are Limelight, by Eben Sorkin, and Alegreya Sans, by Juan Pablo del Peral.
 
 ## How the work is checked
 
@@ -34,7 +34,7 @@ The twelve beasts, the five elements and the calendar are Chinese, and many cent
 - Another program compares the web page's readings with the cartridge's: 4,000 of them, half for two people and about half of the birthdays beside a New Year or the start of spring. A QR reader that is part of macOS read a code off an emulator's screen.
 - Another program compares 24 years with the Hong Kong Observatory's calendar. Three are years where another calendar program disagreed with ours. The rest have the New Year and the start of spring on one day, or a leap month near the New Year, or are there to have some from each part of the two centuries. All 24 agree.
 - The manual's tables, and the numbers in its sentences, are compared with the cartridge's sums. Its links within the site are checked too.
-- The page was opened by a program at the sizes of a phone and a computer. It lifted the sheet, followed the links, and looked for errors. The placemat was opened in the same way, saved, deleted, brought back and printed.
+- The page was opened by a program at the sizes of a phone and a computer. It lifted the sheet, followed the links, and looked for errors. The phone page was opened in the same way, saved, deleted, brought back and printed.
 
 Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/bestion-2600/issues) or send a pull request.
 

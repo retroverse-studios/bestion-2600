@@ -2,8 +2,8 @@
 # Each part: its title (12 at most), three lines of what tradition says, and three of ours.
 # How two beasts are is how far apart they stand on the wheel: none, four steps, one of the six pairs, six steps, or the rest.
 
-SAME BEAST
-THE SAME BEAST, TWICE.
+SAME ANIMAL
+THE SAME ONE, TWICE.
 YOU KNOW EACH OTHER'S
 TRICKS ALREADY.
 -

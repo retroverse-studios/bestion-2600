@@ -29,7 +29,7 @@ def who(i, r):
 
 TABLES = {
     "beasts": table(["You", "Good friends", "A fine pair", "Opposite"], [[f"**{NAMES[i]}**", who(i, 1), who(i, 2), who(i, 3)] for i in NUMBERS]),
-    "remainders": table(["Left over", "Beast", "Left over", "Beast"],
+    "remainders": table(["Left over", "Animal", "Left over", "Animal"],
                         [[r, f"**{NAMES[(r - 4) % 12]}**", r + 6, f"**{NAMES[(r + 2) % 12]}**"] for r in range(6)]),
     "elements": table(["Last digit", "Yang", "Yin"], [[f"**{m.ELEMENTS[i].capitalize()}**", (2 * i + 4) % 10, (2 * i + 5) % 10] for i in range(5)]),
     "years": table(["", *range(10)], [[f"**{t}**", *(date(m.NEWYEAR[t + i]) for i in range(10))] for t in range(m.FIRST, m.LAST, 10)]),

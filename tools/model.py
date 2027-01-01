@@ -99,7 +99,7 @@ def short(d):
     return f"{d.day} {MONTHS[d.month - 1]}"
 
 
-def mat_says(name): return f"PLACEMATS SAY {name}"
+def mat_says(name): return f"SOME LISTS SAY {name}"
 def new_year(d): return f"NEW YEAR WAS ON {short(d)}"
 def pair(y): return f"{ELEMENTS[(y - 4) % 10 // 2]}, {'YIN' if y % 2 else 'YANG'}"
 def not_a(name): return f"YOU ARE NOT {a(name)}"
