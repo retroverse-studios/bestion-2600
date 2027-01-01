@@ -40,7 +40,7 @@ A 64K cartridge of the 3E kind, with two fifths of it still empty, on the studio
 
 ## The family
 
-BESTION is the ninth of the [Fortune Machines](https://fortune.retroverse.studio/), beside [NUMERON](https://github.com/retroverse-studios/numeron-2600), [ASTRON](https://github.com/retroverse-studios/astron-2600), [BIORON](https://github.com/retroverse-studios/bioron-2600) and the others. A [bigger version](https://github.com/retroverse-studios/bestion) for the browser is to follow this one.
+BESTION is the ninth of the [Fortune Machines](https://fortune.retroverse.studio/), beside [NUMERON](https://github.com/retroverse-studios/numeron-2600), [ASTRON](https://github.com/retroverse-studios/astron-2600), [BIORON](https://github.com/retroverse-studios/bioron-2600) and the others. The [big web version](https://bestion.retroverse.studio/) seats up to eight people at one table.
 
 ## The page
 
