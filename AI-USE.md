@@ -1,6 +1,6 @@
 # How AI was used
 
-BESTION is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2027-01-01: a brief, a first cartridge and a page that says it is coming.
+BESTION is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2027-01-01: a brief, a cartridge with its title and its readings, and a page that says it is coming.
 
 ## What generative AI models did
 
@@ -8,6 +8,7 @@ BESTION is made with the help of generative AI models. This page says what they 
 - **The dates.** Wrote the program that works out each New Year and each start of spring.
 - **The cartridge.** Designed the wheel and the pages, and wrote the 6502 assembly code, the Python programs that make its tables and pictures, and the sounds. The date page and the way the screen is drawn come from BIORON and NUMERON, two cartridges of this studio made in the same way.
 - **The pictures.** Drew the twelve heads, in code.
+- **The title.** Drew the machine with a beast's ears and a wheel for a face, in code, and wrote the page about how it works.
 - **The readings.** Wrote them all.
 - **The tests.** Wrote the model of the sums and the program that plays the cartridge and checks it.
 - **The page.** Wrote the words, the HTML, the styles and the script. An image model painted the cabinet and the dust sheet, from descriptions that a language model wrote. A program put the cartridge's twelve animals on the wheel.
@@ -15,7 +16,7 @@ BESTION is made with the help of generative AI models. This page says what they 
 
 ## What I did
 
-I asked whether ASTRON should have a Chinese horoscope, or whether that should be an app of its own. I chose the name from three. I asked for the Atari 2600 version first and the big one after it, as we did with others in the family. I asked for a page for each that says it is coming.
+I asked whether ASTRON should have a Chinese horoscope, or whether that should be an app of its own. I chose the name from three. I asked for the Atari 2600 version first and the big one after it, as we did with others in the family. I asked for a page for each that says it is coming. I played the first cartridge, and the wheel felt right.
 
 I have followed the Atari 2600 scene for years and I am not an expert on this machine. The people who worked out how to program it are.
 
@@ -25,9 +26,9 @@ The twelve beasts, the five elements and the calendar are Chinese, and many cent
 
 ## How the work is checked
 
-- I will play it in Stella, in the browser, and from a Harmony cartridge on a real Atari 2600, early in the build and again when it is finished. I plan to try it on an UnoCart and a Wi-Fi cartridge too.
+- I played the first cartridge before the title was added. I will play it in Stella, in the browser, and from a Harmony cartridge on a real Atari 2600 as it is built, and again when it is finished. I plan to try it on an UnoCart and a Wi-Fi cartridge too.
 - I check the work by playing it. I do not review the code line by line; the automated checks below do that job.
-- A program plays the cartridge with the joystick, in an emulator of the console's processor that counts every cycle. It watches the whole wheel for four birthdays. It checks the sums for the days on each side of the New Year and of the start of spring in all 200 years, and reads every page for enough birthdays to meet every line the cartridge can say. It also presses buttons at random, and checks that every frame has the right number of lines.
+- A program plays the cartridge with the joystick, in an emulator of the console's processor that counts every cycle. It watches the whole wheel for four birthdays. It checks the sums for the days on each side of the New Year and of the start of spring in all 200 years, and reads every page for enough birthdays to meet every line the cartridge can say. It compares every dot and colour of the title and of the page on how it works, and reads the QR code. It also presses buttons at random, and checks that every frame has the right number of lines.
 - Another program compares 24 years with the Hong Kong Observatory's calendar. Three are years where another calendar program disagreed with ours. The rest have the New Year and the start of spring on one day, or a leap month near the New Year, or are there to have some from each part of the two centuries. All 24 agree.
 - The page was opened by a program at the sizes of a phone and a computer. It lifted the sheet, followed the links, and looked for errors.
 

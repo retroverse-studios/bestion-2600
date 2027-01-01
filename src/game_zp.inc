@@ -8,6 +8,7 @@ bj      = pDL+1
 bk      = pDH
 low     = pDH+1                 ; the kernel's index of a column copy's bottom row
 dmend   = mb                    ; the middle line is drawn from column dm down to this one
+idle    = cur                   ; turns of `frame`, 256 each, since anything was touched. The kit's cursor, which this cartridge does not have
 
 ; The colour of every row of the screen, by zone. The kernel reads it.
 zc      ds 25

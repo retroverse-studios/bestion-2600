@@ -19,11 +19,10 @@ Turn the wheel. A birthday goes in, 25 years go by, slower and slower, and it st
 
 ## In the first cartridge
 
-The birthday, the wheel, what the beast is good at, what gets it into trouble, its element, and what to say to a placemat.
+The birthday, the wheel, what the beast is good at, what gets it into trouble, its element, and what to say to a placemat. Then a title screen, a page on how it works and the words that say it is for fun.
 
 ## Still to come, on the cartridge
 
-- A title screen, with a page on how it works and the words that say it is for fun.
 - Two people. Beasts four years apart are friends by tradition, those six apart clash, and there are six pairs besides: Rat and Ox, Tiger and Pig, Rabbit and Dog, Dragon and Rooster, Snake and Monkey, Horse and Goat.
 - What this year is like for you, from its beast and yours.
 - The family's other parts: three readers, a QR code to a phone, a manual, a page and a box.

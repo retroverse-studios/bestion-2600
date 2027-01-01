@@ -13,3 +13,7 @@
 **The placemat.** The first page said THE MAT SAYS MONKEY, and nobody would have known which mat. It says PLACEMATS SAY MONKEY now.
 
 **A page.** Michael asked for a page for each version that says it is coming. The machine has a red and gold cabinet with a wheel in its window, and stands under a dust sheet that can be lifted, at the end of the row in [the arcade](https://fortune.retroverse.studio/).
+
+**Played.** Michael played it: "plays/feels good". The speed of the wheel and its sounds stay as they are.
+
+**A title, and how it works.** The title is the machine, as on the others. This one has a beast's ears, its wheel for a face and a lantern in a window. It looks about while it waits. Fire drops a coin in, and it roars. The first roar had teeth and a tongue and looked like a campfire, so it has two teeth now and nothing else. Down opens the family's page on how it works. The QR code there is for a manual that is not written yet, so for now it opens BESTION's page.

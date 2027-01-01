@@ -32,6 +32,7 @@ ROM, SYM = (os.path.join(ROOT, "build", "bestion." + e) for e in ("bin", "sym"))
 D, DAY = datetime.date, datetime.timedelta(1)
 FIRST, LAST = D(model.FIRST, 1, 1), D(model.LAST, 12, 31)
 DATE, SPIN, READ = 0, 2, 3
+TITLE, DATES = 0, 1                               # the rooms
 
 
 def plain(s):
@@ -96,8 +97,17 @@ class Game(Lab):
 
     # -------------------------------------------------------------- playing it
     def ask(self):
-        self.until(lambda: self.z("state") == DATE and not self.z("clearing") and self.z("mon"))
+        while self.z("room") == TITLE:
+            self.coin()
+        self.until(lambda: self.z("room") == DATES and self.z("state") == DATE and not self.z("clearing") and self.z("mon"))
         self.until(self.drawn)
+
+    def coin(self):
+        """From the title, to the birthday."""
+        self.frames(12)                         # it may be only just switched on
+        self.until(lambda: not self.z("clearing"))
+        self.press(fire=True)
+        self.until(lambda: self.z("room") == DATES and not self.z("clearing"))
 
     def set(self, d):
         """The date on show to d, with the stick, the shorter way round. The month first, so that the day has its whole range."""
@@ -218,7 +228,7 @@ def readings(days):
         g.poke(d)
         g.land()
         bad += [b for b in [g.reading(d)] if b]
-        g.press(reset=True)
+        g.press(select=True)
     g.finish(fin := [])
     return [(not bad, f"every page for {len(days)} birthdays from {min(days)} to {max(days)}" + (f"; NOT: {bad[:3]}" if bad else ""))], fin, g.n
 
@@ -256,9 +266,13 @@ def ways(_):
     g.land()
     for _ in range(3):
         g.press("R")
-    g.press(reset=True)
+    g.press(select=True)
     g.ask()
-    out.append((g.day() == D(1985, 10, 19), "RESET, from the reading"))
+    out.append((g.day() == D(1985, 10, 19), "SELECT, from the reading"))
+    g.press(reset=True)
+    g.until(lambda: g.z("room") == TITLE)
+    g.ask()
+    out.append((g.day() == D(1980, 1, 1), "RESET: the title, and the next person starts from 1 January 1980"))
     g.finish(fin := [])
     return out, fin, g.n
 

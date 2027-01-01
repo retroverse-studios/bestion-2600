@@ -1,4 +1,4 @@
-; game.inc: the kit's room 0, and all of BESTION. It asks for a birthday, turns a wheel of beasts, and reads the one it stops at.
+; game.inc: the kit's room 1. It asks for a birthday, turns a wheel of beasts, and reads the one it stops at.
 ;
 ; Entering the date is NUMERON's: up and down change the day, month or year, left and right move between them, fire goes on.
 ; Then a beast for each year goes by, two times round and slower and slower, and the last is yours. Fire and right turn
@@ -26,7 +26,7 @@ UND_TICKS = 34                  ; the mark
 BIG_TICKS = 21                  ; a column of the large picture
 
         SUBROUTINE
-BeInit  ldx #2                  ; switched on: 1 January 1980
+BeInit  ldx #2                  ; from the title: 1 January 1980, whoever was here before
 .d      lda First,x
         sta day,x
         dex
@@ -99,6 +99,7 @@ Split   ldx #0
         SUBROUTINE
 BeWork  cmp #0
         bne Units
+        jsr Idle
         jsr Sound
         jsr Input
         jsr Colours
@@ -134,7 +135,7 @@ Units   lda dl
 ; ---------------------------------------------------------------- the controls
         SUBROUTINE
 Input   lda btnNew
-        and #$03                ; RESET or SELECT: another birthday
+        and #$02                ; SELECT: another birthday
         bne .ask
         lda state
         beq DateInput

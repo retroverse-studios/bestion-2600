@@ -18,13 +18,24 @@ $(GEN)/words.inc: tools/data.py tools/beasts.py tools/font.py tools/model.py too
 	@mkdir -p $(GEN)
 	$(PY) tools/data.py $(GEN)
 
-$(ROM): $(SRC) $(GEN)/font.inc $(GEN)/words.inc
+$(GEN)/title_say.inc: tools/title.py tools/data.py tools/font.py tools/ink.py
+	@mkdir -p $(GEN)
+	$(PY) tools/title.py $(GEN)
+$(GEN)/how_pic.inc: tools/how.py tools/qr.py tools/font.py words/how.txt
+	@mkdir -p $(GEN)
+	$(PY) tools/how.py $@
+
+$(ROM): $(SRC) $(GEN)/font.inc $(GEN)/words.inc $(GEN)/title_say.inc $(GEN)/how_pic.inc
 	dasm src/main.asm -Isrc -I$(KIT)/src -I$(GEN) -I$(DASM_INC) -f3 -v0 -o$@ -lbuild/$(NAME).lst -sbuild/$(NAME).sym
-	@size=$$(wc -c < $@); if [ $$size -ne 32768 ]; then echo "FAIL: ROM is $$size bytes, not 32768"; exit 1; fi
+	@size=$$(wc -c < $@); if [ $$size -ne 65536 ]; then echo "FAIL: ROM is $$size bytes, not 65536"; exit 1; fi
 
-test: $(ROM)
+# `make -j2 test` runs the two small ones together, and then the big one, which uses every processor by itself.
+TESTS := how title game
+test: $(TESTS:%=test-%)
 	$(PY) $(KIT)/tools/vendor.py --check .
-	$(PY) tests/test_game.py
+test-game: | test-how test-title
+$(TESTS:%=test-%): test-%: $(ROM)
+	$(PY) tests/test_$*.py
 
-.PHONY: all test
+.PHONY: all test $(TESTS:%=test-%)
 .DELETE_ON_ERROR:

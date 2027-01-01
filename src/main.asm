@@ -1,17 +1,22 @@
 ; BESTION for the Atari 2600: a birthday, and which of twelve beasts its Chinese year belongs to.
 ;
 ; Built on the lab kit (kit/KIT.md): a 3E cartridge of 2K ROM slices with 1K banks
-; of RAM. It is all one room, game.inc in slice 0. tools/data.py makes the pictures, the
-; words and the tables.
+; of RAM. Room 0 is the title, title.inc, and room 2 is how it works, how.inc. Room 1, game.inc in slice 0, is
+; all the rest. tools/data.py makes its pictures, its words and its tables.
 
         processor 6502
 
-SLICES          = 16            ; 32K. Each slice is 2K; the last is the kit's fixed slice
-SL_MENU         = 0             ; the program
+SLICES          = 32            ; 64K, with room to spare. Each slice is 2K; the last is the kit's fixed slice
+SL_DATES        = 0             ; room 1: the program
 SL_PICS         = 1             ; six beasts and the opening picture, and in the next the other six and the years
 SL_WORDS        = 3             ; the general words, and the middle line's letters
 SL_SAYS0        = 4             ; what it says of the beasts,
 SL_SAYS1        = 5             ; and of the elements and the calendar
+SL_MENU         = 6             ; room 0: the title, and its pictures after the first in slices 7 to 13
+SL_HOW          = 14            ; room 2: how it works
+ROOM_DATES      = 1
+ROOM_HOW        = 2
+HOW_BACK        = 0             ; where it goes back to
 
 KIT_SCANLINES   = 1             ; a picture that does not flicker
 KIT_NO_MULTIPLY = 1
@@ -34,7 +39,7 @@ ZPEND
 
         seg code
 
-        org SL_MENU * $800
+        org SL_DATES * $800
         rorg $F000
         include "game.inc"
         ECHO "slice 0, the program:", [$F800 - *]d, "bytes free"
@@ -61,6 +66,16 @@ ZPEND
         org SL_SAYS1 * $800
         rorg $F000
         include "says1.inc"
+
+        org SL_MENU * $800
+        rorg $F000
+        include "title.inc"
+        ECHO "slice 6, the title:", [$F800 - *]d, "bytes free"
+        include "title_pics.inc"
+
+        org SL_HOW * $800
+        rorg $F000
+        include "how.inc"
 
         SUBROUTINE              ; the kit's local labels start afresh
         include "kit_fixed.inc"

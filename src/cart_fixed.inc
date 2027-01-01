@@ -6,7 +6,7 @@
 ;   NuStr     words from a data slice to the picture
 ;   NuPut     one byte to the picture
 ;   Peek      one byte of a data slice
-;   LastDay, Play0, Play1, Sound
+;   LastDay, Idle, Play0, Play1, Sound
 ;
 ; NuKernel and its copies are NUMERON's, and Many Worlds' before that.
 
@@ -170,6 +170,25 @@ LastDay ldy mon
 MonLen  .byte 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31
 
 ; ---------------------------------------------------------------- sound
+; Idle: RESET, or two minutes of nothing, goes to the title.
+        SUBROUTINE
+Idle    ldx #0
+        lda btnNew
+        lsr
+        bcs .title
+        lda btnNew
+        ora joy
+        bne .z
+        lda frame
+        bne .r
+        inc idle
+        lda idle
+        cmp #28
+        bne .r
+.title  stx nextroom
+.z      stx idle
+.r      rts
+
 ; Two voices. A sound is a list of steps: tone, pitch, volume, frames. 0 frames ends it.
         SUBROUTINE
 Play0   ldx #0
@@ -217,6 +236,12 @@ SFX_MOVE  = * - SfxTab
         .byte 12, 14, 6, 2,  0, 0, 0, 0
 SFX_GO    = * - SfxTab
         .byte 4, 29, 6, 5,   4, 23, 6, 5,   4, 19, 6, 9,   0, 0, 0, 0
+SFX_LAND  = * - SfxTab          ; the coin is in
+        .byte 6, 10, 10, 2,  6, 20, 7, 3,   0, 0, 0, 0
+SFX_DING  = * - SfxTab
+        .byte 4, 14, 8, 4,   4, 9, 8, 6,    4, 9, 4, 6,    4, 9, 2, 8,    0, 0, 0, 0
+SFX_ROAR  = * - SfxTab
+        .byte 3, 20, 6, 4,   3, 15, 9, 5,   3, 17, 11, 7,  3, 21, 9, 6,   3, 26, 6, 6,   3, 31, 3, 8,   0, 0, 0, 0
 SFX_BEAST = * - SfxTab          ; a beast goes by
         .byte 6, 7, 6, 1,    6, 11, 3, 1,   0, 0, 0, 0
 SFX_GONG  = * - SfxTab          ; and one stays
