@@ -6,6 +6,8 @@
 ;   NuStr     words from a data slice to the picture
 ;   NuPut     one byte to the picture
 ;   Peek      one byte of a data slice
+;   Keep, Kept  one byte of the bank that keeps things
+;   FarX      two.inc's work
 ;   LastDay, Idle, Play0, Play1, Sound
 ;
 ; NuKernel and its copies are NUMERON's, and Many Worlds' before that.
@@ -152,6 +154,33 @@ Peek    ldx dslice
         stx $3F
         lda (sptr),y
         jmp NuBack
+
+; Keep: A to byte Y of the bank that keeps things. Kept: and back. Both keep X and Y.
+        SUBROUTINE
+Keep    stx low
+        ldx #RAM_KEEP
+        stx $3E
+        sta $F400,y
+        bne .b                  ; always: X is not 0
+Kept    stx low
+        ldx #RAM_KEEP
+        stx $3E
+        lda $F000,y
+.b      ldx curslice
+        stx $3F
+        ldx low
+        rts
+
+; FarX: two.inc's, for X, and back to the program's slice. Keeps Y on the way back.
+        SUBROUTINE
+FarX    lda #SL_TWO
+        sta curslice
+        sta $3F
+        jmp $F000               ; which ends with jmp FarBack, and not rts: the stack is short
+FarBack lda #SL_DATES
+        sta curslice
+        sta $3F
+        rts
 
 ; LastDay: the days in mon of yr, in A. Keeps X.
         SUBROUTINE

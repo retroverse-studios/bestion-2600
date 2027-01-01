@@ -4,6 +4,9 @@
 ; Then a beast for each year goes by, two times round and slower and slower, and the last is yours. Fire and right turn
 ; the pages of its reading, left turns back. tools/model.py has the same sums and words in Python.
 ;
+; After the reading a menu asks what next. For a friend there is another birthday and another turn of the wheel, and then
+; both beasts stand side by side over three pages about the two. two.inc works out the sums and the pages.
+;
 ; The sums: YearTab says when each year's New Year was. Before it, the year is still the last one. The year's place in
 ; the round of 60 then gives the beast, by twelves, and the stem, by tens.
 ;
@@ -17,6 +20,7 @@ ST_DATE = 0
 ST_SHUT = 1                     ; the opening picture goes
 ST_SPIN = 2
 ST_READ = 3
+ST_MENU = 4
 OPEN    = 9
 LAPS    = 24                    ; beasts that go by before yours
 
@@ -26,13 +30,20 @@ UND_TICKS = 34                  ; the mark
 BIG_TICKS = 21                  ; a column of the large picture
 
         SUBROUTINE
-BeInit  ldx #2                  ; from the title: 1 January 1980, whoever was here before
-.d      lda First,x
-        sta day,x
-        dex
+BeInit  ldy #K_DATES-1          ; from the title: 1 January 1980 for both, whoever was here before
+.d      lda First,y
+        jsr Keep
+        dey
         bpl .d
-; Ask: for a birthday, starting from the last one given.
-Ask     lda #0
+; AskYou: for a birthday, starting from the last one given. AskFriend: for a friend's.
+AskYou  ldy #K_OPTS             ; $40 if the title says that a friend comes next
+        jsr Kept
+        jmp .ask
+AskFriend
+        lda #1
+.ask    sta mode
+        jsr GetDate
+        lda #0
         ldx #irisT-field        ; everything from field to irisT but the date
 .z      cpx #day-field
         bcc .c
@@ -57,7 +68,12 @@ Ask     lda #0
         bpl .w
         lda #W_BLANK
         sta lw+4
-        lda #SL_WORDS
+        lda mode
+        lsr
+        bcc .you
+        lda #W_FRIEND
+        sta lw
+.you    lda #SL_WORDS
         sta ls
         sta ls+1
         sta ls+2
@@ -82,7 +98,27 @@ AllMid  lda #12
         sta dmend
         rts
 
-First   .byte 1, 1, 80
+First   .byte 1, 1, 80, 1, 1, 80
+
+; WhoseAt: Y = where the birthday being asked for is kept, and X = 0. GetDate: from there to day, mon, yr and eday.
+        SUBROUTINE
+WhoseAt lda mode
+        lsr
+        ldy #0
+        bcc .w
+        ldy #3
+.w      ldx #0
+        rts
+GetDate jsr WhoseAt
+.g      jsr Kept
+        sta day,x
+        iny
+        inx
+        cpx #3
+        bne .g
+        lda day
+        sta eday
+        rts
 
 ; Split: A, under 100, as tens in X and units in A.
         SUBROUTINE
@@ -138,9 +174,11 @@ Input   lda btnNew
         and #$02                ; SELECT: another birthday
         bne .ask
         lda state
-        beq DateInput
+        bne .not
+        jmp DateInput
+.not
         cmp #ST_READ
-        beq .read
+        bcs .read
         bit btnNew              ; the wheel is turning: fire stops it
         bpl .turn
         lda spin
@@ -151,8 +189,9 @@ Input   lda btnNew
         lsr
         sta w
 .turn   jmp Turn
-.ask    jmp Ask
-.read   bit btn                 ; fire held for a second goes back
+.ask    jmp AskYou
+.read   bne .menu
+        bit btn                 ; fire held for a second goes back
         bmi .held
         lda #0
         sta hold
@@ -161,8 +200,7 @@ Input   lda btnNew
         lda hold
         cmp #60
         beq .ask
-.page   ldx flags
-        lda page
+.page   lda page
         ldy joyNew
         bmi .on                 ; right
         bit btnNew
@@ -173,19 +211,62 @@ Input   lda btnNew
         beq .stop
         dec page
         jmp .turned
-.fire   cmp LastPage,x
-        beq .ask
-.on     cmp LastPage,x
+.fire   cmp lastpg
+        bne .on
+        bit mode                ; the last page: a friend next, or the menu?
+        bvs .friend
+        lda #ST_MENU
+        sta state
+        lda #1
+        sta pick
+        ldx #FX_MENU
+        jsr FarX
+        jmp .moved
+.on     cmp lastpg
         beq .stop
         inc page
-.turned jsr SetPage
-        lda #SFX_MOVE
+.turned ldx #FX_PAGE
+        jsr FarX
+.moved  lda #SFX_MOVE
         jmp Play0
 .stop   lda #SFX_STOP
         jmp Play0
+.friend jmp AskFriend
+.menu   lda pick
+        bit btnNew
+        bmi .pick
+        ldx joyNew
+        cpx #$10
+        bcc .r
+        cpx #$40
+        bcs .r
+        cpx #$20
+        bcs .down
+        cmp #1
+        beq .stop
+        dec pick
+        bne .moved              ; always
+.down   cmp #3
+        beq .stop
+        inc pick
+        bne .moved              ; always
+.pick   cmp #2
+        bcc .friend
+        beq .again
+        jmp AskYou
+.again
+; your reading again
+        lda #0
+        sta mode
+        jsr GetDate
+        ldx #FX_SUMS
+        jsr FarX
+        lda #SFX_MOVE
+        jsr Play0
+        jmp Show
 .r      rts
-LastPage .byte 3, 4, 4, 5       ; by flags
 
+        SUBROUTINE
 DateInput
         bit btnNew
         bpl .nofire
@@ -261,90 +342,19 @@ DateInput
 DateMin .byte 1, 1, 0
 DateMax .byte 31, 12, 199
 
-; ---------------------------------------------------------------- the sums
-; YearNow: A = this year's byte of YearTab: the New Year's day in bits 0 to 5, counted from 1 January, and
-; the start of spring in 6 and 7, from 3 February. Changes X and Y.
+; ---------------------------------------------------------------- the birthday is in
         SUBROUTINE
-YearNow lda #<YearTab
-        clc
-        adc yr
-        sta sptr
-        lda #>YearTab
-        adc #0
-        sta sptr+1
-        lda #SL_PICS+1
-        sta dslice
-        ldy #0
-        jmp Peek
-
 Start   lda eday
         sta day
-        ldx mon                 ; bi: the day of the year, from 0. After February any large number will do
-        dex
-        beq .jan
-        dex
-        beq .feb
-        lda #225
-.feb    clc
-        adc #31
-        bcc .jan
-        lda #$FF
-.jan    sec
-        sbc #1
-        sta bi
-        jsr YearNow
-        sta bj
-        and #$3F                ; before the New Year?
-        tay
-        lda #0
-        sta flags
-        cpy bi
-        beq .in
-        bcc .in
-        inc flags
-.in     lda bj                  ; and before the start of spring?
-        asl
-        rol
-        rol
-        and #3
-        clc
-        adc #33
-        cmp bi
-        beq .late
-        bcs .soon
-.late   lda flags               ; no: another beast if it is before the New Year
-        beq .same
-        bne .other
-.soon   lda flags               ; yes: another if it is not
-        bne .same
-.other  lda flags
-        ora #2
-        sta flags
-.same   lda yr
-        clc
-        adc #25
-        sta cyr
-        lda flags
-        lsr
-        lda yr
-        bcc .full
-        dec cyr
-        sbc #1                  ; 1899 is -1, and right again once 36 is added
-.full   clc
-        adc #36                 ; 1900 was the 37th year of its sixty
-.m60    cmp #60
-        bcc .got
-        sbc #60
-        bcs .m60                ; always
-.got    pha
-        jsr Split
-        sta stem
-        pla
-.m12    cmp #12
-        bcc .beast
-        sbc #12
-        bcs .m12                ; always
-.beast  sta beast
+        jsr WhoseAt             ; keep it
+.k      lda day,x
+        jsr Keep
+        iny
+        inx
+        cpx #3
+        bne .k
+        ldx #FX_SUMS
+        jsr FarX
         lda #ST_SHUT            ; and off with the opening picture
         sta state
         lda #0
@@ -470,20 +480,54 @@ YearDig stx bi
         sta 2,x
         rts
 
-; Land: it is yours. Its name, its colours and the first page.
+; Land: it is yours, or your friend's.
         SUBROUTINE
-Land    lda #ST_READ
+Land    lda mode
+        lsr
+        bcc .mine
+        lda #$81                ; both of you, from here on
+        sta mode
+        bne .show               ; always
+.mine   lda beast
+        ldy #K_BEAST
+        jsr Keep
+        lda stem
+        iny
+        jsr Keep
+.show   lda #SFX_GONG
+        jsr Play0
+        lda #SFX_GONG2
+        jsr Play1
+; falls through
+; Show: the reading, from its first page: the title, the picture and the lines.
+Show    lda #ST_READ
         sta state
         lda #0
         sta page
         sta iris
         sta hold
+        sta dgend
+        lda #12
+        sta dg
+        lda beast
+        sta shown
         ldx #11
         lda #M_BLANK
 .b      sta mc,x
         dex
         bpl .b
         ldy beast
+        lda #W_YEAR
+        bit mode
+        bpl .one
+        ldx #FX_REL             ; the five titles come after the twelve names
+        jsr FarX
+        tya
+        clc
+        adc #12
+        tay
+        lda #W_TWO
+.one    sta lw
         ldx NameCol,y
         lda NameAt,y
         tay
@@ -494,146 +538,10 @@ Land    lda #ST_READ
         inx
         bne .n                  ; always
 .named  jsr AllMid
-        jsr SetPage
-        lda #W_YEAR
-        sta lw
+        ldx #FX_PAGE
+        jsr FarX
         lda #$1F
         sta dl
-        lda #SFX_GONG
-        jsr Play0
-        lda #SFX_GONG2
-        jmp Play1
-
-; ---------------------------------------------------------------- the pages
-; SetPage: which lines page `page` has.
-        SUBROUTINE
-SetPage lda #$1E
-        sta dl
-        lda #0
-        sta lhalf
-        ldx flags
-        ldy #W_ON
-        lda page
-        cmp LastPage,x
-        bne .f
-        ldy #W_NEXT
-.f      sty lw+4
-        ldx #SL_SAYS1
-        lda page
-        bne .1
-; the first: the element, and the mat or the New Year
-        stx ls
-        stx ls+1
-        lda #SL_WORDS
-        sta ls+2
-        lda #W_BLANK
-        sta lw+3
-        lda stem
-        clc
-        adc #L_PAIR
-        sta lw+1
-        lda flags
-        lsr
-        bcs .mat
-        jsr NewYear
-        sta lw+2
-        rts
-.mat    jsr After
-        clc
-        adc #L_MAT
-        sta lw+2
-        rts
-.1      cmp #3
-        bcs .3
-        lsr                     ; 1 what it is good at, 2 the trouble: the carry is set for 1
-        lda beast
-        php
-        asl
-        adc beast               ; three times
-        asl                     ; and six
-        plp
-        bcs .good
-        adc #3
-.good   ldx #SL_SAYS0
-        bne .three              ; always
-.3      bne .4
-        lda stem                ; the element: three lines each
-        lsr
-        sta bi
-        asl
-        adc bi
-.three  stx ls
-        stx ls+1
-        stx ls+2
-        sta lw+1
-        clc
-        adc #1
-        sta lw+2
-        adc #1
-        sta lw+3
-        rts
-.4      cmp #5
-        beq .spring
-        lda flags
-        lsr
-        bcc .spring
-; born before the New Year
-        stx ls
-        stx ls+2
-        jsr NewYear
-        sta lw+1
-        lda #SL_WORDS
-        sta ls+1
-        lda #W_CAME
-        sta lw+2
-        jsr After
-        clc
-        adc #L_NOT
-        sta lw+3
-        rts
-; another beast, for those who begin the year in spring
-.spring lda #SL_WORDS
-        sta ls
-        sta ls+1
-        lda #SL_SAYS0
-        sta ls+2
-        lda #W_COUNT
-        sta lw+1
-        jsr YearNow
-        asl
-        rol
-        rol
-        and #3
-        clc
-        adc #W_SPRING3
-        sta lw+2
-        lda flags
-        lsr
-        bcs .next
-        ldx beast               ; the one before
-        bne .b
-        ldx #12
-.b      dex
-        txa
-        jmp .w
-.next   jsr After
-.w      clc
-        adc #L_WOULD
-        sta lw+3
-        rts
-
-; NewYear: the line that says when it was. After: the beast after yours.
-NewYear jsr YearNow
-        and #$3F
-        clc
-        adc #L_NEWYEAR-20
-        rts
-After   ldx beast
-        inx
-        cpx #12
-        bne .a
-        ldx #0
-.a      txa
         rts
 
 ; ---------------------------------------------------------------- colour
@@ -649,11 +557,15 @@ Colours lda iris
 .still  lda #C_PAPER            ; the wheel is red, as paper-cuts are
         ldx state
         cpx #ST_READ
-        bne .hue
+        bcc .hue
+        bit mode                ; two of you are gold,
+        bmi .gold
         lda stem                ; and your beast is its element's colour
         lsr
         tax
         lda ElemInk,x
+        jmp .hue
+.gold   lda #C_GOLD
 .hue    sta bi
         ldx #17
 .z      lda NDist,x
@@ -690,8 +602,12 @@ Colours lda iris
         bpl .l
         ldx #C_DOES
         stx zc+Z_LINE+3
+        cpy #ST_MENU
+        beq .menu
         cpy #ST_READ
         bne .r
+        bit mode
+        bmi .r
         lda page                ; the element's own line
         beq .own
         cmp #3
@@ -700,6 +616,15 @@ Colours lda iris
         ora #$0C
         sta zc+Z_LINE
 .r      rts
+.menu   ldx #3                  ; the line you are on is yellow
+.p      lda #C_OTHER
+        cpx pick
+        bne .o
+        lda #C_DOES
+.o      sta zc+Z_LINE-1,x
+        dex
+        bne .p
+        rts
 .date   lda frame
         and #$10
         beq .m
@@ -734,10 +659,27 @@ LineUnit
         beq .w
         ldy ls-1,x
 .w      sty dslice
+        txa
+        bne .line
+        lda lw
+        cmp #W_TWO              ; the names of two: a half from each one's line
+        bne .line
+        lda #SL_SAYS2
+        sta dslice
+        lda lhalf
+        beq .first
+        lda beast
+        bpl .named              ; always
+.first  ldy #K_BEAST
+        jsr Kept
+.named  clc
+        adc #L_AND
+        bne .at                 ; always
+.line   lda lw,x
+.at
         ldy #>$F000             ; 24 bytes a line: 8 and 16
         sty tptr+1
         ldy #0
-        lda lw,x
         sty bi
         asl
         rol bi
@@ -887,34 +829,52 @@ BigUnit dec dg
         sta dslice
         lda #35
         sta rows
-        lda #79-55
-        sta low
         ldx dg
         lda state
         beq .logo
         cmp #ST_SHUT
         beq .none
+        bit mode
+        bmi .two
+        txa
+        sec
+        sbc #3
+        bcc .none
+        cmp #6
+        bcs .none
         ldy shown
+        bcc .pic                ; always
+.two    txa                     ; yours on the left, and your friend's on the right
+        ldy beast
+        sec
+        sbc #6
+        bcs .pic
+        ldy #K_BEAST
+        jsr Kept
+        tay
+        txa
+.pic    tax                     ; column X of beast Y
         cpy #6
         bcc .six
         inc dslice
 .six    lda BeastLo,y
         clc
-        adc Times36-3,x
+        adc Times36,x
         sta sptr
         lda BeastHi,y
         adc #0
-        sta sptr+1
-        jmp NuCol
+        bne .go                 ; always
 .none   lda #<Blank
         sta sptr
         lda #>Blank
-        sta sptr+1
-        jmp NuCol
+        bne .go                 ; always
 .logo   lda LogoLo,x
         sta sptr
         lda LogoHi,x
-        sta sptr+1
+.go     sta sptr+1
+        lda #79-55
+        sta low
+        ldx dg
         jmp NuCol
 
 Times36 .byte 0, 36, 72, 108, 144, 180

@@ -70,6 +70,14 @@ def lit():
             said.add(tuple(g.screen()[3][2:]))
             assert (g.z("zc", 23), g.z("zc", 24)) == (TELLS, DOES)
     out.append((said == set(title.SAY), f"{len(said)} pairs of words, white over yellow"))
+    g.press("R")                                    # for two: the other pair takes its place
+    said = set()
+    for _ in range(900):
+        g.frame()
+        if not g.z("tdraw"):
+            said.add(tuple(g.screen()[3][2:]))
+            assert (g.z("zc", 23), g.z("zc", 24)) == (TELLS, DOES)
+    out.append((said == {title.TWO if p[0] == "JUST YOU" else p for p in title.SAY}, "and the pair for two in place of the one for one"))
     for name, keys in (("fire", {"fire": True}), ("SELECT", {"select": True})):
         g.press(reset=True)
         g.frames(3)

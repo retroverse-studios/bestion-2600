@@ -21,9 +21,21 @@ Turn the wheel. A birthday goes in, 25 years go by, slower and slower, and it st
 
 The birthday, the wheel, what the beast is good at, what gets it into trouble, its element, and what to say to a placemat. Then a title screen, a page on how it works and the words that say it is for fun.
 
+## Two people
+
+The wheel turns for each of them, and then the two beasts stand side by side. What is between them is how far apart they stand on the wheel:
+
+- **Four steps** either way: friends. The twelve make four groups of three.
+- **One of six pairs:** Rat and Ox, Tiger and Pig, Rabbit and Dog, Dragon and Rooster, Snake and Monkey, Horse and Goat.
+- **Six steps:** they face each other across the wheel, and clash.
+- **The same beast**, and **everything else**, have pages of their own. What those say is ours.
+
+Tradition also has six pairs that do each other harm, such as the Rat and the Goat. They are left out, and those two get the page for everything else.
+
+The elements go round too. Each feeds the next, wood, fire, earth, metal, water, and keeps the one after that in check.
+
 ## Still to come, on the cartridge
 
-- Two people. Beasts four years apart are friends by tradition, those six apart clash, and there are six pairs besides: Rat and Ox, Tiger and Pig, Rabbit and Dog, Dragon and Rooster, Snake and Monkey, Horse and Goat.
 - What this year is like for you, from its beast and yours.
 - The family's other parts: three readers, a QR code to a phone, a manual, a page and a box.
 
@@ -40,4 +52,5 @@ The readings joke about the player and never about the tradition. Somebody who g
 
 - The dates: worked out with the Swiss Ephemeris, and 24 years compared with the [Hong Kong Observatory](https://www.hko.gov.hk/en/gts/time/conversion.htm) on 2027-01-01.
 - The race: [Wikipedia, Chinese zodiac](https://en.wikipedia.org/wiki/Chinese_zodiac). It gives one telling of several.
-- From memory, and to be checked at a source before the two-person page is made: the friends, the clashes and the six pairs.
+- The friends, the clashes and the six pairs: [a table in Chinese](https://vocus.cc/article/6b2e704cfd8978000164c39c) that gives all three, and the harms, and says how each is made. [Your Chinese Astrology](https://www.yourchineseastrology.com/zodiac/compatibility/4trines/) has the groups of friends. Read on 2027-01-01.
+- Which element feeds which, and which keeps which in check: [Wikipedia, Wuxing](https://en.wikipedia.org/wiki/Wuxing_(Chinese_philosophy)).

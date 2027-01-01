@@ -2,7 +2,7 @@
 ;
 ; Built on the lab kit (kit/KIT.md): a 3E cartridge of 2K ROM slices with 1K banks
 ; of RAM. Room 0 is the title, title.inc, and room 2 is how it works, how.inc. Room 1, game.inc in slice 0, is
-; all the rest. tools/data.py makes its pictures, its words and its tables.
+; all the rest, with its sums and its pages in two.inc. tools/data.py makes its pictures, its words and its tables.
 
         processor 6502
 
@@ -14,8 +14,17 @@ SL_SAYS0        = 4             ; what it says of the beasts,
 SL_SAYS1        = 5             ; and of the elements and the calendar
 SL_MENU         = 6             ; room 0: the title, and its pictures after the first in slices 7 to 13
 SL_HOW          = 14            ; room 2: how it works
+SL_SAYS2        = 15            ; what it says of two people
+SL_TWO          = 16            ; the sums and the pages, two.inc
 ROOM_DATES      = 1
 ROOM_HOW        = 2
+RAM_KEEP        = 2             ; the RAM bank that keeps what the next birthday would write over:
+K_DATES         = 6             ; yours and your friend's, day, month and year,
+K_BEAST         = 6             ; your beast,
+K_STEM          = 7             ; your stem,
+K_OPTS          = 8             ; and $40 if the title was set for two
+W_TWO           = $FF           ; in place of a line's number: the names of two beasts
+C_GOLD          = $20
 HOW_BACK        = 0             ; where it goes back to
 
 KIT_SCANLINES   = 1             ; a picture that does not flicker
@@ -76,6 +85,16 @@ ZPEND
         org SL_HOW * $800
         rorg $F000
         include "how.inc"
+
+        org SL_SAYS2 * $800
+        rorg $F000
+        include "says2.inc"
+        ECHO "slice 15, the words for two:", [$F800 - *]d, "bytes free"
+
+        org SL_TWO * $800
+        rorg $F000
+        include "two.inc"
+        ECHO "slice 16, the sums and the pages:", [$F800 - *]d, "bytes free"
 
         SUBROUTINE              ; the kit's local labels start afresh
         include "kit_fixed.inc"

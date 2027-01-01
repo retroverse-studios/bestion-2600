@@ -4,7 +4,7 @@ The twelve beasts of the Chinese years, for the Atari 2600. Enter a birthday, wa
 
 **[Its page](https://bestion-2600.retroverse.studio/)**, where the machine is still under a dust sheet.
 
-**Status, 2027-01-01:** a cartridge that can be played. It has a title screen and a page on how it works, asks for a birthday, turns the wheel, and gives a short reading for the beast and its element. Two people together, a code that sends a reading to a phone and a manual are to come. The [brief](BRIEF.md) has the plan and the [journal](JOURNAL.md) tells how it goes.
+**Status, 2027-01-01:** a cartridge that can be played. It has a title screen and a page on how it works, asks for a birthday, turns the wheel, and gives a short reading for the beast and its element. It also reads two people together. A code that sends a reading to a phone and a manual are to come. The [brief](BRIEF.md) has the plan and the [journal](JOURNAL.md) tells how it goes.
 
 A Chinese year does not begin on 1 January. It begins at the New Year, between 21 January and 20 February, on a different day each time. Somebody born on 5 February 1985 is a Rat, although a restaurant placemat says 1985 is the Ox. BESTION has the date of every New Year from 1900 to 2099, and says so when the placemat is wrong.
 
@@ -17,20 +17,22 @@ Build it, then open `build/bestion.bin` in [Stella](https://stella-emu.github.io
     make
     stella -bs 3E build/bestion.bin
 
-The arrow keys are the stick and the space bar is fire. On the title, fire drops a coin, and down opens a page on how it works. Down again draws a QR code for the manual, which for now opens BESTION's page.
+The arrow keys are the stick and the space bar is fire. On the title, fire drops a coin, left and right choose one person or two, and down opens a page on how it works. Down again draws a QR code for the manual, which for now opens BESTION's page.
 
-Up and down change the birthday, left and right move along it, and fire goes on. Fire stops the wheel early. It always stops at your year. Fire or right turns the pages of the reading, and left turns back. After the last page, fire asks for another birthday. So do holding fire and SELECT. RESET goes back to the title, and so does leaving it alone for two minutes.
+Up and down change the birthday, left and right move along it, and fire goes on. Fire stops the wheel early. It always stops at your year. Fire or right turns the pages of the reading, and left turns back. After the last page a menu offers a friend's birthday, your reading again, or another birthday. Holding fire goes straight to another birthday, and so does SELECT.
+
+With two people, the wheel turns once for each. Then both beasts stand side by side over three pages: what tradition says of the two, something to try, and how your elements get on. RESET goes back to the title, and so does leaving it alone for two minutes.
 
 ## How it is built
 
-A 64K cartridge of the 3E kind, with half of it still empty, on the studio's lab kit, which is copied into `kit/`. It needs [dasm](https://dasm-assembler.github.io/), Python 3 and Pillow.
+A 64K cartridge of the 3E kind, with nearly half of it still empty, on the studio's lab kit, which is copied into `kit/`. It needs [dasm](https://dasm-assembler.github.io/), Python 3 and Pillow.
 
-- `words/beasts.txt` has the readings.
+- `words/beasts.txt` has the readings, and `words/two.txt` those for two people.
 - `tools/beasts.py` draws the twelve heads, in the manner of paper-cuts.
 - `tools/title.py` draws the title, and `tools/how.py` the page on how it works, from `words/how.txt`.
 - `tools/newyears.txt` has the New Year and the start of spring for each year. `tools/newyears.mjs` works them out from the Sun and Moon, with the engine in [ASTRON](https://github.com/retroverse-studios/astron), which it looks for in the folder beside this one. The cartridge builds without it.
 - `tools/check_years.py` compares 24 years, those where a mistake is likeliest, with the Hong Kong Observatory's calendar. It needs the internet.
-- `tools/model.py` has the sums and the words in Python. `make -j2 test` plays the cartridge and compares it with them, in under two minutes.
+- `tools/model.py` has the sums and the words in Python. `make -j2 test` plays the cartridge and compares it with them, in two minutes or so.
 
 ## The family
 

@@ -95,7 +95,8 @@ HUE += [0x36, 0x38, 0x46, 0x48, 0x4A, 0x4A, 0x4A, 0x48, 0x48, 0x46, 0x46, 0x36] 
 
 SCENE = 6                                       # the first zone under the name: once the coin is in, a rainbow runs through these
 # The two lines of words: white tells, over yellow for what the stick and fire do.
-SAY = [("THE TWELVE BEASTS", "FIRE: DROP A COIN"), ("NEVER TRUST A PLACEMAT", "DOWN: HOW IT WORKS"), ("IT IS ONLY FOR FUN.", "FIRE: DROP A COIN")]
+SAY = [("THE TWELVE BEASTS", "FIRE: DROP A COIN"), ("JUST YOU", "RIGHT: YOU AND A FRIEND"), ("NEVER TRUST A PLACEMAT", "DOWN: HOW IT WORKS"), ("IT IS ONLY FOR FUN.", "FIRE: DROP A COIN")]
+TWO = ("YOU AND A FRIEND", "LEFT: JUST YOU")    # in place of the second pair, when it is for two
 AFTER = [(8, 9), (9, 6), (10, 6), (11, 7), (0, 10), (12, 8), (13, 8), (14, 16)]     # after fire: a picture, and frames of it
 SPIN = 6                                        # frames of each picture before that
 
@@ -114,8 +115,9 @@ def main(out):
     from data import line
     from ink import DOES, TELLS, does
     assert len(ZONE) == H and len(HUE) == max(ZONE) + 1 <= 23
-    lines = sorted({t for two in SAY for t in two})
-    assert all(does(b) and not does(a) for a, b in SAY)
+    pairs = SAY + [TWO]
+    lines = sorted({t for two in pairs for t in two})
+    assert all(does(b) and not does(a) for a, b in pairs) and len(lines) * 24 <= 256
     head = "; Made by tools/title.py. Do not edit.\n"
 
     def table(name, vals):
@@ -134,7 +136,7 @@ def main(out):
     with open(os.path.join(out, "title_say.inc"), "w") as f:
         f.write(head + f"TI_ZONES = {len(HUE)}\nTI_SCENE = {SCENE}\nTI_SAYS = {len(SAY)}\nTI_LINES = {len(lines)}\nTI_TURN = {TURN}\nTI_SPIN = {SPIN}\nTI_AFTERS = {len(AFTER)}\n"
                 f"TI_TELLS = ${TELLS:02X}\nTI_DOES = ${DOES:02X}\n" + table("TiHue", HUE) + table("TiShow", [a for a, _ in AFTER]) + table("TiLong", [b for _, b in AFTER])
-                + table("TiUpper", [lines.index(a) * 24 for a, _ in SAY]) + table("TiLower", [lines.index(b) * 24 for _, b in SAY])
+                + table("TiUpper", [lines.index(a) * 24 for a, _ in pairs]) + table("TiLower", [lines.index(b) * 24 for _, b in pairs])
                 + "TiWords\n" + "".join(table("", [ord(c) for c in line(t)]) for t in lines))
 
 

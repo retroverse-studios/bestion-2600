@@ -17,3 +17,7 @@
 **Played.** Michael played it: "plays/feels good". The speed of the wheel and its sounds stay as they are.
 
 **A title, and how it works.** The title is the machine, as on the others. This one has a beast's ears, its wheel for a face and a lantern in a window. It looks about while it waits. Fire drops a coin in, and it roars. The first roar had teeth and a tongue and looked like a campfire, so it has two teeth now and nothing else. Down opens the family's page on how it works. The QR code there is for a manual that is not written yet, so for now it opens BESTION's page.
+
+**Two people.** The title asks whether it is for one or for two, and there is a menu after a reading. What is between two beasts is only how far apart they are on the wheel, so the cartridge works it out and needs no table. The friends, pairs and opposites were first written down from memory. They were looked up before any words were written, and were right.
+
+**A sum that lost its day.** The sums had to move to another part of the cartridge to make room, and on the way they lost the day of the month. Two people read perfectly, because those tests used June, where the New Year cannot matter. The older test of every New Year caught it at once.

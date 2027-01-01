@@ -1,7 +1,7 @@
 ; title.inc: the title screen, the kit's room 0. The machine itself: it has a beast's ears, and its wheel for a face.
 ; BIORON's, with another picture.
 ;
-; Down is how it works. Fire turns a coin on its edge and drops it in, a rainbow goes
+; Down is how it works. Left and right choose one person or two. Fire turns a coin on its edge and drops it in, a rainbow goes
 ; through the machine, it roars, and the light goes. There are 15 whole
 ; pictures, each with a copy of the kernel in front of it, two to a slice: so the
 ; kernel can change slices as it runs. tools/title.py draws them. A picture
@@ -103,7 +103,10 @@ TiKernel
         include "title_pic0.inc"
 
         SUBROUTINE
-TiInit  ldx #0
+TiInit  lda #0
+        ldy #K_OPTS             ; whoever comes next is alone, until they say
+        jsr Keep
+        ldx #0
         stx idle
         stx tmode
         stx tlight
@@ -145,8 +148,15 @@ TiWork  cmp #0
         bcc .out
         dec tdraw
         ldx tdraw
+        ldy #K_OPTS             ; the second pair says who it is for
+        jsr Kept
         ldy tsay
-        lda TiUpper,y
+        cpy #1
+        bne .one
+        asl                     ; $40, or 0
+        beq .one
+        ldy #TI_SAYS
+.one    lda TiUpper,y
         cpx #2
         bcs .first
         lda TiLower,y
@@ -179,6 +189,9 @@ TiInput lda tmode
         and #$02                ; SELECT: the date, without the coin
         bne .in
         lda joyNew
+        beq .r
+        and #$30
+        beq .who
         and #$20                ; down: how it works
         beq .r
         lda #ROOM_HOW
@@ -186,6 +199,14 @@ TiInput lda tmode
 .in     lda #ROOM_DATES
 .to     sta nextroom
 .r      rts
+.who    ldy #K_OPTS             ; left or right: one person, or two?
+        jsr Kept
+        eor #$40
+        jsr Keep
+        lda #SFX_MOVE
+        jsr Play0
+        ldx #1
+        jmp TiSay
 .fire   inc tmode
         ldx #0
         jmp TiAfter

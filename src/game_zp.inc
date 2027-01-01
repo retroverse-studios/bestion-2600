@@ -45,9 +45,12 @@ stem    ds 1                    ; 0 to 9: the element is half of it, and odd is 
 flags   ds 1                    ; bit 0: born before that year's New Year. Bit 1: another beast, if the year began in spring
 cyr     ds 1                    ; the Chinese year, less 1875
 spin    ds 1                    ; how many beasts are still to go by
+lastpg  = spin                  ; and after that, the last page there is
+pick    = w                     ; the line of the menu, 1 to 3
 page    ds 1                    ; of the reading. While the wheel is made ready: how far that has got
 ; What is on the screen, or soon will be.
 lw      ds 5                    ; each small line's number in its slice,
 ls      ds 3                    ; and for lines 1 to 3 the slice. 0 and 4 are always the general words
 mc      ds 12                   ; the middle line, by MED_ORDER in tools/data.py
+mode    ds 1                    ; whose it is. Bit 0: your friend's. 7: both of you are on show. 6: your friend comes after the first page
 buf     ds 12                   ; half a line of words being made

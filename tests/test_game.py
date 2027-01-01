@@ -7,6 +7,7 @@ Drives the ROM with the joystick in the kit's cycle-exact 6507, and reads the pi
 entered as a player would, and the whole wheel watched. For every year from 1900 to 2099, six birthdays are put into
 the RAM: the first and last days of the year, and the days on each side of the New Year and of the start of spring. The
 cartridge's sums for each must be the model's. For enough of them to meet every line it can say, every page is read.
+Then two people: every beast with every beast, and every element with every element, page by page, and the menu between.
 Then the stick, the ways back, buttons at random, and the checks every kit cartridge owes: every frame 262
 lines, no stray read or write, the stack clear of the variables.
 """
@@ -20,18 +21,22 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import model                                    # noqa: E402
 from beasts import ANIMALS, beast               # noqa: E402
 from data import INKS, MED, logo, med           # noqa: E402
+from ink import DOES, OTHER                     # noqa: E402
 from font import G, uncells                     # noqa: E402
 from labtest import Lab, report                 # noqa: E402
 
 GLYPH = {tuple(rows): ch for ch, rows in G.items()}
 MEDIUM = {tuple(map(tuple, med(ch))): ch for ch in reversed(MED)}   # reversed: 0 and O are one shape, read as 0
 PICTURE = {tuple(tuple([False] * 24 + row + [False] * 24) for row in beast(a)): a for a in ANIMALS}
+PICTURE.update({tuple(tuple(r + s) for r, s in zip(beast(a), beast(b))): f"{a}, {b}" for a in ANIMALS for b in ANIMALS})
 PICTURE[tuple(map(tuple, logo()))] = "LOGO"
 PICTURE[((False,) * 96,) * 36] = ""
 ROM, SYM = (os.path.join(ROOT, "build", "bestion." + e) for e in ("bin", "sym"))
 D, DAY = datetime.date, datetime.timedelta(1)
 FIRST, LAST = D(model.FIRST, 1, 1), D(model.LAST, 12, 31)
-DATE, SPIN, READ = 0, 2, 3
+DATE, SPIN, READ, MENU = 0, 2, 3, 4
+GOLD = 0x20
+WHO = ("WHEN WERE YOU BORN?", "WHEN WERE THEY BORN?")
 TITLE, DATES = 0, 1                               # the rooms
 
 
@@ -129,6 +134,10 @@ class Game(Lab):
     def poke(self, d):
         """A birthday straight into the RAM, and fire until the wheel begins."""
         self.ask()
+        self.given(d)
+
+    def given(self, d):
+        """The same, when a birthday is being asked for already."""
         for name, v in (("day", d.day), ("eday", d.day), ("mon", d.month), ("yr", d.year - 1900)):
             self.m.ram[self.sym[name] & 0x7F] = v
         while self.z("state") == DATE:
@@ -162,6 +171,40 @@ class Game(Lab):
                 return f"{d}, page {i}: {got}, not {want}"
             self.press("R")
         return None if self.z("page") == len(pages) - 1 else f"{d}: a page too many"
+
+
+    def reading_two(self, d, e):
+        """The three pages for two birthdays, as `reading`."""
+        a, b = (model.animal(model.year_of(x)) for x in (d, e))
+        title = model.TWO[model.relation(ANIMALS.index(a), ANIMALS.index(b))][0]
+        pages = model.pages_two(d, e)
+        for i, page in enumerate(pages):
+            self.until(self.drawn)
+            want = (model.top_two(d, e), title.replace("O", "0"), f"{a}, {b}", [plain(x) for x in page])
+            got = self.screen()
+            if got != want or self.z("page") != i:
+                return f"{d} and {e}, page {i}: {got}, not {want}"
+            self.press("R")
+        return None if self.z("page") == len(pages) - 1 else f"{d} and {e}: a page too many"
+
+    def menu(self, pick):
+        """From the last page, line `pick` of the menu, 1 to 3, and fire. -> was the menu right?"""
+        self.press(fire=True)
+        self.until(self.drawn)
+        ok = self.z("state") == MENU and self.screen()[0] == "WHAT NEXT?" and self.screen()[3] == model.MENU and self.z("pick") == 1
+        for i in range(1, pick + 1):
+            if i > 1:
+                self.press("D")
+            self.frames(6)
+            ok = ok and [self.z("zc", self.sym["Z_LINE"] + k) for k in range(4)] == [DOES if k + 1 == i else OTHER for k in range(3)] + [DOES]
+        self.press(fire=True)
+        return ok
+
+    def friend(self):
+        """Until a friend's birthday is asked for."""
+        self.until(lambda: self.z("state") == DATE and not self.z("clearing"))
+        self.until(self.drawn)
+        return self.screen()[0] == WHO[1]
 
 
 # ------------------------------------------------------------------ the games
@@ -202,9 +245,9 @@ def played(d):
     for i in range(1, n):
         g.press(fire=True)
         bad = bad or (g.z("page") != i)
-    g.press(fire=True)
+    menu = g.menu(3)
     g.ask()
-    out.append((not bad and g.day() == d, f"{d}: fire turns the pages, and after the last asks again, with the same birthday"))
+    out.append((menu and not bad and g.day() == d and g.screen()[0] == WHO[0], f"{d}: fire turns the pages, and after the last is the menu, which asks again, with the same birthday"))
     g.finish(fin := [])
     return out, fin, g.n
 
@@ -231,6 +274,113 @@ def readings(days):
         g.press(select=True)
     g.finish(fin := [])
     return [(not bad, f"every page for {len(days)} birthdays from {min(days)} to {max(days)}" + (f"; NOT: {bad[:3]}" if bad else ""))], fin, g.n
+
+
+def pairs(first):
+    """Beast number `first` with each of the twelve, the friend's elements from `elements`."""
+    g, bad, met = Game(), [], set()
+    mine = [y for y in range(1901, 2099) if (y - 4) % 12 == first]
+    q = random.Random(first)
+    d = D(q.choice(mine), 6, 15)
+    g.poke(d)
+    g.land()
+    bad += [b for b in [g.reading(d)] if b]
+    for b in range(12):
+        # elements go round by fives while the beasts go by twelves, so that twelve friends meet all those there can be
+        e = D(next(y for y in range(1901 + b * 12, 2100) if (y - 4) % 12 == b and (y - 4) % 10 // 2 == (b // 2 + first) % 5), 6, 15)
+        if not g.menu(1) or not g.friend():
+            bad.append(f"{d}: the menu, before {e}")
+        g.given(e)
+        bad += [s for s in [g.sums(e)] if s]
+        g.land()
+        bad += [s for s in [g.reading_two(d, e)] if s]
+        met.add((model.element(model.year_of(d)), model.element(model.year_of(e))))
+    if not g.menu(2):
+        bad.append("the menu, at the end")
+    bad += [s for s in [g.reading(d)] if s]             # yours again, every page
+    g.finish(fin := [])
+    return [(not bad, f"{ANIMALS[first]} with each of the twelve, and then alone again" + (f"; NOT: {bad[:3]}" if bad else ""))], fin, g.n, met
+
+
+def elements(mine):
+    """Element number `mine` with each of the five."""
+    g, bad, met = Game(), [], set()
+    d = D(1984 + mine * 2, 6, 15)
+    g.poke(d)
+    g.land()
+    bad += [b for b in [g.reading(d)] if b]
+    for k in range(5):
+        e = D(1985 + k * 2, 6, 15)
+        g.menu(1), g.friend()
+        g.given(e)
+        g.land()
+        bad += [s for s in [g.reading_two(d, e)] if s]
+        met.add((mine, k))
+    g.finish(fin := [])
+    return [(not bad, f"{model.ELEMENTS[mine]} with each of the five elements" + (f"; NOT: {bad[:3]}" if bad else ""))], fin, g.n, met
+
+
+def together(_):
+    """Two people from the title on, with the stick."""
+    g, out = Game(), []
+    a, b = D(1985, 2, 5), D(1991, 7, 3)
+    g.until(lambda: g.z("room") == TITLE and not g.z("clearing"))
+    g.frames(12)
+    g.press("R")
+    g.until(lambda: not g.z("tdraw"))
+    g.frames(2)
+    out.append((g.screen()[3][2:] == ["YOU AND A FRIEND", "LEFT: JUST YOU"], f"right, on the title: {g.screen()[3][2:]}"))
+    g.press("L")
+    g.frames(20)
+    out.append((g.screen()[3][2:] == ["JUST YOU", "RIGHT: YOU AND A FRIEND"], "left: just you"))
+    g.press("R")
+    g.ask()
+    first = g.screen()[0]
+    g.set(a)
+    g.press(fire=True)
+    g.land()
+    s = g.screen()
+    out.append((first == WHO[0] and s[2] == "RAT" and s[3][3] == model.SOON, f"yours first, and only its first page: {s[3]}"))
+    g.press("R")
+    out.append((g.z("page") == 0, "which is the only one"))
+    g.press(fire=True)
+    out.append((g.friend() and g.day() == D(1980, 1, 1), "then theirs, from 1 January 1980"))
+    g.set(b)
+    g.press(fire=True)
+    g.land()
+    g.frames(12)
+    out.append(({g.z("zc", i) & 0xF0 for i in range(18)} == {GOLD}, "the two of you are gold"))
+    bad = g.reading_two(a, b)
+    out.append((bad is None, "the three pages" + (f"; NOT: {bad}" if bad else "")))
+    for i in (1, 0, 0):
+        g.press("L")
+        bad = bad or g.z("page") != i
+    g.press("R"), g.press("R")
+    out.append((not bad and g.menu(1) and g.friend() and g.day() == b, "back with the stick, and then another friend, from the last one's birthday"))
+    g.press(select=True)
+    g.until(lambda: g.z("state") == DATE and g.z("dl") == 0 and g.screen()[0] == WHO[0])
+    out.append((g.day() == a, "SELECT, while a friend's is asked for: yours"))
+    for _ in range(2):
+        g.press(reset=True)
+        g.until(lambda: g.z("room") == TITLE)
+        g.frames(20)
+    out.append((g.screen()[3][2:] != ["YOU AND A FRIEND", "LEFT: JUST YOU"], "RESET: the title, for one"))
+    g.ask()
+    g.poke(a)
+    g.land()
+    out.append((g.reading(a) is None, "and the whole reading for one"))
+    g.press(fire=True)
+    g.until(g.drawn)
+    g.press("U")
+    top = g.z("pick")
+    for _ in range(4):
+        g.press("D")
+    out.append(((top, g.z("pick")) == (1, 3), "the menu stops at each end"))
+    g.press(fire=True)
+    g.ask()
+    out.append((g.day() == a, "another birthday, from yours"))
+    g.finish(fin := [])
+    return out, fin, g.n
 
 
 def ways(_):
@@ -310,14 +460,18 @@ def main():
     jobs = int(os.environ.get("JOBS", min(8, os.cpu_count() or 1)))
     results, frames, count = [], [], 0
     with ProcessPoolExecutor(jobs) as ex:
+        two = [ex.submit(pairs, a) for a in range(12)] + [ex.submit(elements, a) for a in range(5)]
         fs = [ex.submit(played, d) for d in stick] + [ex.submit(years, range(y, y + 20)) for y in range(1900, 2100, 20)]
         fs += [ex.submit(readings, days[i::8]) for i in range(8)] + [ex.submit(ways, 0)] + [ex.submit(mash, s) for s in range(4)]
+        met = set().union(*(f.result()[3] for f in two))
+        fs += two + [ex.submit(together, 0)]
         for f in fs:
-            out, fin, n = f.result()
+            out, fin, n = f.result()[:3]
             results += out
             frames += fin
             count += n
     results.append((True, f"those pages have all {lines} different lines the model can say of a birthday"))
+    results.append((len(met) == 25, f"{len(met)} of the 25 pairs of elements"))
     results.append((all(ok for ok, _ in frames), f"{len(fs)} games, {count} frames: 262 lines a frame, reads and writes in bounds, stack clear"
                     + "".join("; " + t for ok, t in frames if not ok)))
     report(results)

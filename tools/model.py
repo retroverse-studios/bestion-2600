@@ -5,6 +5,11 @@
 A Chinese year begins at the New Year, 21 January to 20 February, and goes by one of twelve animals and one of five
 elements. tools/newyears.txt has the dates. Animals go round every 12 years, elements hold for two years each, and the
 two together come round every 60. 1984 began one: the Rat, and wood.
+
+Two people: what is between their beasts is how far apart they stand on the wheel, and between their elements, whether one
+feeds the other or keeps it in check.
+
+    python3 tools/model.py 1985-02-05 1991-07-03       prints the pages for two
 """
 import datetime, os, sys
 
@@ -41,6 +46,42 @@ def words():
 WORDS = words()
 
 
+def two():
+    """words/two.txt: [(title, [six lines])], by relation"""
+    out = []
+    for block in open(os.path.join(ROOT, "words", "two.txt")).read().split("\n\n"):
+        ls = [x for x in block.strip().splitlines() if x and x[0] not in "#-"]
+        if ls:
+            assert len(ls) == 7 and len(ls[0]) <= 12, ls[0]
+            assert all(len(cells(x)) <= 24 for x in ls), [x for x in ls if len(cells(x)) > 24]
+            out.append((ls[0], ls[1:]))
+    assert len(out) == 5
+    return out
+
+
+TWO = two()
+FEEDS = [f"{a} FEEDS {b}." for a, b in zip(ELEMENTS, ELEMENTS[1:] + ELEMENTS[:1])]      # each feeds the next, and
+CHECKS = ["WOOD BREAKS UP EARTH.", "FIRE MELTS METAL.", "EARTH HOLDS WATER BACK.", "METAL CUTS WOOD.", "WATER PUTS OUT FIRE."]      # checks the one after
+SAME = "THE SAME ELEMENT."
+SO = ["NOBODY IS IN CHARGE.", "THEY OWE YOU A BISCUIT.", "GO GENTLY WITH THEM.", "HOLD YOUR GROUND.", "SAY THANK YOU."]
+
+
+def relation(a, b):
+    """Of two beasts, by number: 0 the same, 1 four steps apart, 2 one of the six pairs, 3 opposite, 4 none of these."""
+    d = (b - a) % 12
+    return 0 if d == 0 else 1 if d in (4, 8) else 2 if (a + b) % 12 == 1 else 3 if d == 6 else 4
+
+
+def element(y):
+    return (y - 4) % 10 // 2
+
+
+def elements(a, b):
+    """The three lines about two elements, yours first."""
+    d = (b - a) % 5
+    return [f"YOU {ELEMENTS[a]}, THEY {ELEMENTS[b]}", [SAME, FEEDS[a], CHECKS[a], CHECKS[b], FEEDS[b]][d], SO[d]]
+
+
 def year_of(d):
     """The Chinese year a day is in, by the number of the year it mostly shares."""
     return d.year - (d < NEWYEAR[d.year])
@@ -66,7 +107,8 @@ def would_be(name): return f"YOU WOULD BE {a(name)}"
 def spring_on(d): return f"ON {short(d)} THAT YEAR. THEN"
 
 
-ON, NEXT = "FIRE: READ ON", "FIRE: ANOTHER BIRTHDAY"
+ON, NEXT, SOON = "FIRE: READ ON", "FIRE: WHAT NEXT?", "FIRE: NOW YOUR FRIEND"
+MENU = ["YOU AND A FRIEND", "YOUR READING AGAIN", "ANOTHER BIRTHDAY", "UP, DOWN, THEN FIRE"]
 CAME = "YOU CAME BEFORE IT, SO"
 COUNT = "SOME START IN SPRING,"
 
@@ -87,6 +129,17 @@ def pages(d):
     return out
 
 
+def pages_two(d, e):
+    """Every page for two birthdays, yours first."""
+    y, z = year_of(d), year_of(e)
+    says = TWO[relation((y - 4) % 12, (z - 4) % 12)][1]
+    return [says[:3] + [ON], says[3:] + [ON], elements(element(y), element(z)) + [NEXT]]
+
+
+def top_two(d, e):
+    return f"{animal(year_of(d))} AND {animal(year_of(e))}"
+
+
 def top(d):
     return f"{year_of(d)}: THE YEAR OF THE"
 
@@ -94,5 +147,10 @@ def top(d):
 if __name__ == "__main__":
     day = datetime.date.fromisoformat(sys.argv[1])
     print(top(day), animal(year_of(day)))
-    for p in pages(day):
+    shown = pages(day)
+    if sys.argv[2:]:
+        day2 = datetime.date.fromisoformat(sys.argv[2])
+        print(top_two(day, day2), "/", TWO[relation(*((year_of(x) - 4) % 12 for x in (day, day2)))][0])
+        shown = pages_two(day, day2)
+    for p in shown:
         print("\n".join("   " + x for x in p) + "\n")

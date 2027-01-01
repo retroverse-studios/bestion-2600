@@ -7,6 +7,7 @@ years.inc    for each year from 1900: the day of its New Year in the low six bit
              start of spring in the top two, counted from 3 February
 words.inc    the general lines of small words, 24 cells each, and the letters of the middle line (8 by 10)
 says0.inc, says1.inc   the lines about the beasts, and about the elements and the calendar
+says2.inc    the lines about two people
 tables.inc   the addresses the program looks up, and the beasts' names
 names.inc    the names of the lines, and the colours
 A picture is stored a column of 8 dots at a time, bottom row first, as the kernel counts.
@@ -17,7 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import model  # noqa: E402
 from beasts import ANIMALS, beast  # noqa: E402
 from font import cells  # noqa: E402
-from ink import DOES, TELLS  # noqa: E402
+from ink import DOES, OTHER, TELLS  # noqa: E402
 
 H = 36
 # The middle line's letters: 7 dots by 5, each row drawn twice. NUMERON's, with an H, a K and an X.
@@ -54,7 +55,8 @@ PAW = ["..#.#...", "..#.#...", "#..#..#.", "#.###.#.", "..###...", ".#####..", "
 # The general lines. DATE's four are what the stick does.
 GENERAL = [
     ("BLANK", ""), ("BORN", "WHEN WERE YOU BORN?"), ("HELP1", "UP, DOWN  CHANGE IT"), ("HELP2", "LEFT, RIGHT  MOVE"),
-    ("HELP3", "FIRE  GO ON"), ("ON", model.ON), ("NEXT", model.NEXT), ("CAME", model.CAME), ("COUNT", model.COUNT),
+    ("HELP3", "FIRE  GO ON"), ("ON", model.ON), ("NEXT", model.NEXT), ("SOON", model.SOON), ("FRIEND", "WHEN WERE THEY BORN?"),
+    ("WHAT", "WHAT NEXT?"), *((f"MENU{i + 1}", x) for i, x in enumerate(model.MENU)), ("CAME", model.CAME), ("COUNT", model.COUNT),
     *((f"SPRING{d}", model.spring_on(datetime.date(2000, 2, d))) for d in (3, 4, 5)), ("YEAR", "0000: THE YEAR OF THE"),
 ]
 SAYS0 = [x for a in ANIMALS for x in model.WORDS[a]] + [model.would_be(a) for a in ANIMALS]
@@ -62,8 +64,12 @@ JAN = datetime.date(2001, 1, 1)
 SAYS1 = [x for e in model.ELEMENTS for x in model.WORDS[e]] + [model.pair(1984 + i) for i in range(10)] + \
         [model.mat_says(a) for a in ANIMALS] + [model.not_a(a) for a in ANIMALS] + \
         [model.new_year(JAN + datetime.timedelta(20 + i)) for i in range(31)]
+SAYS2 = [x for _, ls in model.TWO for x in ls] + [model.elements(a, b)[0] for a in range(5) for b in range(5)] + \
+        model.FEEDS + model.CHECKS + [model.SAME] + model.SO
 SAY0 = {"GOOD": 0, "WOULD": 72}                                          # where each part of a slice begins
 SAY1 = {"ELEMENT": 0, "PAIR": 15, "MAT": 25, "NOT": 37, "NEWYEAR": 49}
+SAY2 = {"REL": 0, "ELEMENTS": 30, "FEEDS": 55, "CHECKS": 60, "SAME": 65, "SO": 66, "AND": 71}
+assert len(SAYS2) == SAY2["AND"]
 INKS = {"WOOD": 0xC0, "FIRE": 0x30, "EARTH": 0x10, "METAL": 0x00, "WATER": 0x90}      # and the wheel is red, as paper-cuts are
 PAPER = 0x40
 
@@ -73,6 +79,13 @@ def line(text):
     t = cells(text)
     assert len(t) <= 24, text
     return (" " * ((24 - len(t)) // 2) + t).ljust(24)
+
+
+def two_names(a):
+    """One line for each beast: as the first of two in its left half, and as the second in its right. AND is over the middle."""
+    left, right = cells(a + " AN"), cells("D " + a)
+    assert max(len(left), len(right)) <= 12, a
+    return left.rjust(12) + right.ljust(12)
 
 
 def med(ch):
@@ -147,13 +160,17 @@ def main(out):
         lines(f, SAYS0)
     with new("says1.inc") as f:
         lines(f, SAYS1)
+    with new("says2.inc") as f:
+        lines(f, SAYS2)
+        for a in ANIMALS:
+            bytes_(f, [ord(c) for c in two_names(a)])
     with new("names.inc") as f:
         for i, (name, _) in enumerate(GENERAL):
             f.write(f"W_{name} = {i}\n")
-        for part in (SAY0, SAY1):
+        for part in (SAY0, SAY1, SAY2):
             for name, i in part.items():
                 f.write(f"L_{name} = {i}\n")
-        f.write(f"C_TELLS = ${TELLS:02X}\nC_DOES = ${DOES:02X}\nC_PAPER = ${PAPER:02X}\nM_BLANK = {MED_ORDER.index(' ')}\n")
+        f.write(f"C_TELLS = ${TELLS:02X}\nC_DOES = ${DOES:02X}\nC_OTHER = ${OTHER:02X}\nC_PAPER = ${PAPER:02X}\nM_BLANK = {MED_ORDER.index(' ')}\n")
     with new("tables.inc") as f:
         table(f, "Med", [f"Med+{i * 10}" for i in range(len(MED_ORDER))])
         table(f, "Beast", [f"$F000+{i % 6 * 6 * H}" for i in range(12)])
@@ -163,14 +180,15 @@ def main(out):
         f.write("Mon3\n")
         for m in model.MONTHS:
             bytes_(f, [MED_ORDER.index(c) for c in m])
-        f.write("NameAt                        ; each beast's name in NameCh, one after another, each ended by $FF\n")
+        f.write("NameAt                        ; each beast's name in NameCh, and then the five titles for two, one after another, each ended by $FF\n")
         at, chars = [], []
-        for a in ANIMALS:
+        names = ANIMALS + [t for t, _ in model.TWO]
+        for a in names:
             at.append(len(chars))
             chars += [MED_ORDER.index(c) for c in a] + [0xFF]
         bytes_(f, at)
         f.write("NameCol\n")
-        bytes_(f, [(12 - len(a)) // 2 for a in ANIMALS])
+        bytes_(f, [(12 - len(a)) // 2 for a in names])
         f.write("NameCh\n")
         bytes_(f, chars)
         f.write("ElemInk\n")
