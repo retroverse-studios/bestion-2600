@@ -1,10 +1,9 @@
 <!doctype html>
 <html lang="en">
-<!-- Written by tools/soon.py in github.com/retroverse-studios/fortune-machines -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BESTION: Your Chinese horoscope, for the Atari 2600</title>
+<title>BESTION: your Chinese horoscope, for the Atari 2600</title>
 <meta name="description" content="Every Chinese year has an animal. Enter a birthday and turn a wheel of years. Twelve animals go by, slower and slower, and it stops at yours.">
 <meta property="og:title" content="BESTION for the Atari 2600">
 <meta property="og:description" content="Every Chinese year has an animal. Enter a birthday and turn a wheel of years. Twelve animals go by, slower and slower, and it stops at yours.">
@@ -16,28 +15,81 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="docs.css">
 <script>if (/^#\d{17}$/.test(location.hash)) location.replace("report.html" + location.hash);</script>
 </head>
 <body style="--light: #ffb347; --dark: #4a0d0a">
+<nav class="bar">
+  <a class="brand" href="./">BESTION</a>
+  <a href="./#play">Play</a>
+  <a href="report.html">Horoscopes</a>
+  <a href="manual.html">Manual</a>
+  <a href="print.html">Print</a>
+  <a href="ai-use.html">How made</a>
+</nav>
 <header>
   <div class="words">
-    <p class="kind">Your Chinese horoscope, for the Atari 2600</p>
+    <p class="kind">Your Chinese horoscope for the Atari 2600, just for fun</p>
     <h1>BESTION</h1>
     <p class="line">Every Chinese year has an animal. Enter a birthday and turn a wheel of years. Twelve animals go by, slower and slower, and it stops at yours.</p>
-    <p class="state">Coming soon, and the unfinished cartridge can be played now. It reads one person or two, and sends the reading to a phone. There is <a href="manual.html">a manual</a>, and <a href="bestion-book.pdf">a book for beginners</a> (PDF, 76 pages). To print, there is <a href="print/bestion-poster-a3.pdf">a poster</a>, <a href="print/bestion-box.pdf">a box</a> and its labels, on <a href="print/bestion-labels-a4.pdf">A4</a> or <a href="print/bestion-labels-letter.pdf">Letter</a>.</p>
-    <p class="act"><button class="go" id="lift" type="button" aria-pressed="false">Lift the sheet</button><a href="journal.html">Watch it being made</a><a href="https://switchbox.retroverse.studio/#games">Play it on the Switchbox</a><a href="https://bestion.retroverse.studio/">The big web version</a><a href="report.html">Horoscopes</a></p>
+    <p class="state">Born in January or February? Sit down first. You may have been the wrong animal all your life.</p>
+    <p class="act"><a class="go" href="#play">Drop a coin</a><a href="manual.html">Read the manual</a><a href="https://bestion.retroverse.studio/">The big web version</a></p>
   </div>
-  <div class="stand" id="stand"><img class="under" src="img/bestion.webp" width="520" height="1090" alt="Painting: an old penny arcade machine, lit from inside"><img class="sheet" src="img/sheet.webp" width="520" height="1090" alt=""></div>
+  <div class="stand" id="stand"><img src="img/bestion.webp" width="520" height="1090" alt="Painting: an old red and gold penny arcade machine, lit from inside. In its window is a golden wheel with the twelve animals round it"></div>
 </header>
 <main>
+  <section class="play" id="play">
+    <div class="screen" id="screen" tabindex="0" role="application" aria-label="The cartridge's screen. The arrow keys are the stick and Space is the button. Press Space to drop a coin.">
+      <canvas id="tv"></canvas>
+      <div class="cover" id="cover"><button class="go" id="power" type="button">Switch on</button><p id="status" role="status"></p></div>
+    </div>
+    <div>
+      <h2>Drop a coin</h2>
+      <ol>
+        <li>Press the button to drop a coin. Before that, left and right choose one person or two, and down says how it works.</li>
+        <li>Up and down change your birthday. The button goes on from the day to the month to the year, and then turns the wheel.</li>
+        <li>The wheel stops at your year by itself. The button stops it sooner, at the same place.</li>
+        <li>The button turns the pages: what you are good at, what gets you into trouble, and your element. Left turns back.</li>
+        <li>After the last page you can send it to your phone or add a friend. Hold the button to start again.</li>
+      </ol>
+      <p class="act"><button class="fire" id="fire" type="button" disabled>Press, or hold</button><span class="stick"><button id="left" type="button" aria-label="Left" disabled>◀</button><button id="down" type="button" aria-label="Down" disabled>▼</button><button id="up" type="button" aria-label="Up" disabled>▲</button><button id="right" type="button" aria-label="Right" disabled>▶</button></span><button id="reset" type="button" disabled>Back to the title</button><button id="sound" type="button">Sound on</button></p>
+      <p class="small">On a keyboard, the button is Space and the arrow keys are the stick. It runs in an Atari 2600 emulator in your browser.</p>
+      <p class="small"><a href="bestion.bin" download>Download the cartridge file</a> for Stella or a flash cartridge. It is a 64K cartridge of the kind called 3E, and some flash cartridges want the file’s name to end in .3e.</p>
+    </div>
+  </section>
+  <section class="book">
+    <a href="bestion-book.pdf"><img src="print/book-small.jpg" width="1000" height="709" alt="The book, open at the Dragon. On the left, a red page with the Dragon’s head cut out of paper, and its years. On the right, what it is like" loading="lazy"></a>
+    <div><h2>A book for beginners</h2>
+    <p>You do not need the Atari. <b>Coming round again</b> shows you how to find your animal with a pencil, what each of the twelve is like, and who is said to get on with whom. Then it tells you where they came from, and there is a story about a man with forty-one goats.</p>
+    <p class="act"><a class="go" href="bestion-book.pdf">Read the book (PDF, 3 MB)</a></p></div>
+  </section>
+  <section class="paper">
+    <h2>For the wall and the shelf</h2>
+    <p>The poster has all twelve animals, their years from 1924 to 2043, and the day that each year begins. <a href="print.html">Everything to print is on one page</a>, and it is free.</p>
+    <ul>
+      <li><img src="print/poster-small.jpg" width="700" height="990" alt="A red poster of the twelve animals in rows of four, each with its head, a line about it, and its years with the day each one begins" loading="lazy"><a href="print/bestion-poster-a3.pdf">The poster, A3 (PDF)</a></li>
+      <li><img src="print/box-front-small.jpg" width="600" height="800" alt="The box: a rat in a captain’s cap stands on the head of an ox and points the way across a river, with six of the cartridge’s animals down the side" loading="lazy"><a href="print/bestion-box.pdf">The box (PDF)</a></li>
+      <li><img src="print/label-front-small.jpg" width="600" height="725" alt="The cartridge label, with the same rat and ox" loading="lazy"><a href="print.html">The labels, on A4 or Letter</a></li>
+    </ul>
+  </section>
   <section class="about">
-    <div><h2>Twelve animals</h2><p>Rat, Ox, Tiger, Rabbit, Dragon, Snake, Horse, Goat, Monkey, Rooster, Dog and Pig. Each year has one, and an element too: wood, fire, earth, metal or water.</p></div>
+    <div><h2>The race</h2><p>In the story, twelve animals raced across a river, and the order they came in is the order of the years. The Rat was first, because it rode on the Ox. <a href="manual.html#where-it-comes-from">Where it comes from</a>.</p></div>
     <div><h2>Many lists get it wrong</h2><p>A Chinese year begins at the New Year, between 21 January and 20 February. Somebody born on 5 February 1985 is a Rat, and a list that goes by 1985 alone says Ox.</p></div>
-    <div><h2>200 years of New Years</h2><p>The cartridge knows the day of each one from 1900 to 2099. They were worked out from the Sun and the Moon.</p></div>
+    <div><h2>200 years of New Years</h2><p>The cartridge knows the day of each one from 1900 to 2099. They were worked out from the Sun and the Moon. <a href="manual.html#when-every-year-begins">They are all in the manual</a>.</p></div>
+  </section>
+  <section class="phone" id="what">
+    <h2>What this is</h2>
+    <p><b>It is for fun.</b> There is no scientific evidence that a horoscope can tell you about yourself or your future. Nothing here predicts anything, and none of it is advice.</p>
+    <p>The dates are real. The animals and the elements are an old Chinese tradition, and the jokes are ours. <a href="manual.html#which-parts-are-tradition-and-which-are-ours">The manual says which is which</a>.</p>
+  </section>
+  <section class="phone">
+    <h2>Private, unless you share it</h2>
+    <p>The Atari draws a QR code if you ask for it, and your horoscope opens on your phone, ready to print. No server gets it. The dates are in the part of the link after the #, and a browser keeps that part to itself.</p>
+    <p>No Atari to hand? <a href="report.html#make">Put in a birthday</a>, and the same page lays out the same reading.</p>
   </section>
   <section class="kin">
     <h2>The Fortune Machines</h2>
-    <p>BESTION is one of nine, and eight can be played from start to finish. They stand together in <a href="https://fortune.retroverse.studio/">the arcade</a>.</p>
+    <p>BESTION is one of nine, and all of them can be played. They stand together in <a href="https://fortune.retroverse.studio/">the arcade</a>.</p>
     <ul>
       <li><a href="https://numeron-2600.retroverse.studio/"><img src="img/kin-numeron.webp" width="150" height="314" alt="" loading="lazy">NUMERON<span>Numbers</span></a></li>
       <li><a href="https://astron-2600.retroverse.studio/"><img src="img/kin-astron.webp" width="150" height="314" alt="" loading="lazy">ASTRON<span>The sky</span></a></li>
@@ -52,9 +104,10 @@
 </main>
 <footer>
   <p>It is for fun. There is no scientific evidence that it tells you anything, and nothing here predicts anything. Mistakes may remain. If you find one, please <a href="https://github.com/retroverse-studios/bestion-2600/issues">tell us</a>.</p>
-  <p>BESTION is Michael Borck’s idea, made with the help of generative AI models, the paintings here included. <a href="ai-use.html">How AI was used</a> says which parts. It is free, and <a href="https://github.com/retroverse-studios/bestion-2600">the code is open</a>.</p>
+  <p>BESTION is Michael Borck’s idea, made with the help of generative AI models, the paintings here included. <a href="ai-use.html">How AI was used</a> says which parts, <a href="art.html">the art</a> has the words behind the painting on the box, and <a href="journal.html">the journal</a> has the story so far. It is free, and <a href="https://github.com/retroverse-studios/bestion-2600">the code is open</a>.</p>
   <p>From <a href="https://2600.retroverse.studio/">RetroVerse 2600</a>. Not made or endorsed by Atari.</p>
 </footer>
-<script src="sheet.js"></script>
+<script src="player/player.js"></script>
+<script src="play.js"></script>
 </body>
 </html>

@@ -2,9 +2,9 @@
 
 Your Chinese horoscope, for the Atari 2600. Every Chinese year has an animal. Enter a birthday, watch the years go round, and see which animal they stop at.
 
-**[Its page](https://bestion-2600.retroverse.studio/)**, where the machine is still under a dust sheet, and **[the manual](https://bestion-2600.retroverse.studio/manual.html)**, with [a PDF to print](https://bestion-2600.retroverse.studio/manual.pdf). There is [a book for beginners](https://bestion-2600.retroverse.studio/bestion-book.pdf) too, in 76 pages, for doing it with a pencil.
+**[Play it in your browser](https://bestion-2600.retroverse.studio/)**, and read **[the manual](https://bestion-2600.retroverse.studio/manual.html)**, with [a PDF to print](https://bestion-2600.retroverse.studio/manual.pdf). There is [a book for beginners](https://bestion-2600.retroverse.studio/bestion-book.pdf) too, in 76 pages, for doing it with a pencil, and [a box, labels and a poster](https://bestion-2600.retroverse.studio/print.html) to print.
 
-**Status, 2027-01-02:** a cartridge that can be played. It has a title screen and a page on how it works, asks for a birthday, turns the wheel, and gives a short reading for the animal and its element. It also reads two people together, and draws a QR code that sends a reading to a phone. It has a manual, a book for beginners, and a box, labels and a poster to print. The [brief](BRIEF.md) has the plan and the [journal](JOURNAL.md) tells how it goes.
+**Status, 2027-01-02:** finished, and it can be played on its page. It has a title screen and a page on how it works, asks for a birthday, turns the wheel, and gives a short reading for the animal and its element. It also reads two people together, and draws a QR code that sends a reading to a phone. It has a manual, a book for beginners, and a box, labels and a poster to print. The [brief](BRIEF.md) has the plan and the [journal](JOURNAL.md) tells how it goes.
 
 A Chinese year does not begin on 1 January. It begins at the New Year, between 21 January and 20 February, on a different day each time. Somebody born on 5 February 1985 is a Rat, although many lists say 1985 is the Ox. BESTION has the date of every New Year from 1900 to 2099, and says so when those lists are wrong.
 
@@ -12,7 +12,7 @@ It is for fun: there is no scientific evidence that it tells anybody anything, a
 
 ## Playing it
 
-It is in The Fortune Machines drawer at [Switchbox](https://switchbox.retroverse.studio/), which plays it in the browser. Or build it, then open `build/bestion.bin` in [Stella](https://stella-emu.github.io/):
+[Its page](https://bestion-2600.retroverse.studio/) plays it, and so does [Switchbox](https://switchbox.retroverse.studio/), in The Fortune Machines drawer. Or build it, then open `build/bestion.bin` in [Stella](https://stella-emu.github.io/):
 
     make
     stella -bs 3E build/bestion.bin
@@ -52,7 +52,7 @@ BESTION is the ninth of the [Fortune Machines](https://fortune.retroverse.studio
 
 ## The page
 
-`site/` is the page. `index.html` is written by `tools/soon.py` in [fortune-machines](https://github.com/retroverse-studios/fortune-machines), so change it there. `make site` puts a copy of the cartridge in it, which is the one Switchbox plays. `report.html` and `report/` are the horoscope on the phone, and are made here: `tools/web_data.py` takes its words and dates from the cartridge's.
+`site/` is the page, with nothing to build. `index.html` plays the cartridge with the emulator in `player/`, which comes from BIORON's page. `print.html` has the things to print. `make site` puts a copy of the cartridge in the folder, and Switchbox plays that one too. `report.html` and `report/` are the horoscope on the phone, and are made here: `tools/web_data.py` takes its words and dates from the cartridge's.
 
 ## Who made this, and how
 

@@ -117,7 +117,8 @@ def main(out):
     check(pdf)
     big = os.path.join(out, "poster-big")
     subprocess.run(["pdftoppm", "-singlefile", "-scale-to-x", "2100", "-scale-to-y", "-1", "-png", pdf, big], check=True)
-    Image.open(big + ".png").convert("RGB").resize((700, 990), Image.LANCZOS).save(os.path.join(out, "poster-small.jpg"), quality=88)
+    im = Image.open(big + ".png").convert("RGB")
+    im.crop((0, 0, im.width, im.height - 6)).resize((700, 990), Image.LANCZOS).save(os.path.join(out, "poster-small.jpg"), quality=88)
     os.remove(big + ".png")
     print(f"the poster in {os.path.relpath(out, ROOT)}, with all {len(YEARS)} New Years on it")
 

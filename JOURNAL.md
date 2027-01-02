@@ -22,7 +22,7 @@
 
 **A sum that lost its day.** The sums had to move to another part of the cartridge to make room, and on the way they lost the day of the month. Two people read perfectly, because those tests used June, where the New Year cannot matter. The older test of every New Year caught it at once.
 
-**On the shelf.** Michael asked for it in The Fortune Machines drawer at Switchbox, where anybody can play it in the browser. The words have still not been read by somebody who grew up with the twelve beasts.
+**On the shelf.** Michael asked for it in The Fortune Machines drawer at Switchbox, where anybody can play it in the browser. The words have still not been read by somebody who grew up with the twelve animals.
 
 **To a phone.** Michael asked whether it would have the full reading by QR code, as the others do. It has now. The code carries two birthdays, and the page works out everything else. The cartridge jokes that placemats get the date wrong, so the page is a paper placemat with the right dates. It is red and gold on cream with a scalloped edge, and your beast is lit on a wheel of twelve.
 
@@ -47,3 +47,5 @@
 **The box.** The Rat won the race by riding on the Ox, so that is the painting. The first image model could not keep them apart, and made an ox with whiskers. The second gave the Rat a captain's cap that nobody asked for, and it stayed.
 
 **Four to a row.** The poster has the twelve animals in rows of four. That puts the ones four years apart in the same column, and those are the ones that tradition calls good friends. So you find your friends by looking up and down.
+
+**The sheet comes off.** BESTION has a page that plays it, and a page of things to print. It is the ninth machine in the arcade, and the last one that was covered.

@@ -1,6 +1,6 @@
 # How AI was used
 
-BESTION is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2027-01-02: a brief, a cartridge with its title, its readings for one person and for two and its QR code, a web page that a phone opens from that code, a manual, a book for beginners, a box, labels, a poster, and a page that says it is coming.
+BESTION is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2027-01-02: a brief, a cartridge with its title, its readings for one person and for two and its QR code, a web page that a phone opens from that code, a manual, a book for beginners, a box, labels, a poster, and a page that plays it.
 
 ## What generative AI models did
 
@@ -15,7 +15,7 @@ BESTION is made with the help of generative AI models. This page says what they 
 - **The book for beginners.** Looked up more of the history, wrote the words and the story, and wrote the program that lays out its pages and draws its pictures. The twelve heads are the cartridge's. No image model was used for it.
 - **The box, the labels and the poster.** An image model painted the Rat on the Ox, and [`art/README.md`](art/README.md) has the words it was given. Programs set the type, added the cartridge's heads and drew the poster. A language model wrote the programs and the words.
 - **The tests.** Wrote the model of the sums and the program that plays the cartridge and checks it.
-- **The page.** Wrote the words, the HTML, the styles and the script. An image model painted the cabinet and the dust sheet, from descriptions that a language model wrote. A program put the cartridge's twelve animals on the wheel.
+- **The page.** Wrote the words, the HTML, the styles and the script. An image model painted the cabinet, and the dust sheet that hid it until the cartridge was finished, from descriptions that a language model wrote. A program put the cartridge's twelve animals on the wheel.
 - **The documents.** Wrote the README, the journal and this page.
 
 ## What I did
@@ -26,7 +26,7 @@ I have followed the Atari 2600 scene for years and I am not an expert on this ma
 
 ## What AI did not make
 
-The twelve animals, the five elements and the calendar are Chinese, and many centuries old. So is the story of the race across the river, which the readings borrow from. The dates come from the [Swiss Ephemeris](https://www.astro.com/swisseph/), by Dieter Koch and Alois Treindl, through ASTRON, and were compared with the calendar of the [Hong Kong Observatory](https://www.hko.gov.hk/en/gts/time/conversion.htm). The lab kit under the cartridge is this studio's own, made in the same way. dasm assembles the code, and Pillow draws the pictures. The fonts on the page are Limelight, by Eben Sorkin, and Alegreya Sans, by Juan Pablo del Peral.
+The twelve animals, the five elements and the calendar are Chinese, and many centuries old. So is the story of the race across the river, which the readings borrow from. The dates come from the [Swiss Ephemeris](https://www.astro.com/swisseph/), by Dieter Koch and Alois Treindl, through ASTRON, and were compared with the calendar of the [Hong Kong Observatory](https://www.hko.gov.hk/en/gts/time/conversion.htm). The lab kit under the cartridge is this studio's own, made in the same way. On the page the cartridge runs in [6502.ts](https://github.com/6502ts/6502.ts), an emulator by Christian Speckner. dasm assembles the code, and Pillow draws the pictures. The fonts on the page are Limelight, by Eben Sorkin, and Alegreya Sans, by Juan Pablo del Peral.
 
 ## How the work is checked
 
@@ -38,7 +38,7 @@ The twelve animals, the five elements and the calendar are Chinese, and many cen
 - The manual's tables, and the numbers in its sentences, are compared with the cartridge's sums. Its links within the site are checked too.
 - The book is made from the same dates, sums and readings as the cartridge. It is not made if a page is too long, if a sentence is missing from it, or if a birthday in the story does not come out as the words say. [`book/TO-CHECK.md`](book/TO-CHECK.md) lists the history that rests on one source.
 - The poster's dates and readings are the cartridge's too. It is not made if one of its 120 New Years or twelve readings is missing from the page.
-- The page was opened by a program at the sizes of a phone and a computer. It lifted the sheet, followed the links, and looked for errors. The phone page was opened in the same way, saved, deleted, brought back and printed.
+- The page was opened by a program at the sizes of a phone and a computer. It played the cartridge there with the page's own buttons, from the title to the reading and back, followed the links, and looked for errors. The phone page was opened in the same way, saved, deleted, brought back and printed.
 
 Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/bestion-2600/issues) or send a pull request.
 
