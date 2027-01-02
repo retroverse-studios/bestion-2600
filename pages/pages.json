@@ -27,6 +27,7 @@
     {
       "from": "book/TO-CHECK.md",
       "to": "to-check.html"
-    }
+    },
+    { "from": "LYRICS.md", "to": "lyrics.html" }
   ]
 }

@@ -25,6 +25,10 @@ I asked whether ASTRON should have a Chinese horoscope, or whether that should b
 
 I have followed the Atari 2600 scene for years and I am not an expert on this machine. The people who worked out how to program it are.
 
+## The song
+
+*Which Animal Are You?*, the song on the game's page, is not in the cartridge. Generative AI models wrote its words, from the cartridge's README, manual and readings, and made its music and singing. Michael Borck picked it by ear from three takes. [How the song was made](https://third-voice.retroverse.studio/making-of.html) is told in the Third Voice project, which keeps a song for each game.
+
 ## What AI did not make
 
 The twelve animals, the five elements and the calendar are Chinese, and many centuries old. So is the story of the race across the river, which the readings borrow from. The dates come from the [Swiss Ephemeris](https://www.astro.com/swisseph/), by Dieter Koch and Alois Treindl, through ASTRON, and were compared with the calendar of the [Hong Kong Observatory](https://www.hko.gov.hk/en/gts/time/conversion.htm). The lab kit under the cartridge is this studio's own, made in the same way. On the page the cartridge runs in [6502.ts](https://github.com/6502ts/6502.ts), an emulator by Christian Speckner. dasm assembles the code, and Pillow draws the pictures. The fonts on the page are Limelight, by Eben Sorkin, and Alegreya Sans, by Juan Pablo del Peral.
