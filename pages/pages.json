@@ -21,6 +21,10 @@
       "to": "brief.html"
     },
     {
+      "from": "art/README.md",
+      "to": "art.html"
+    },
+    {
       "from": "book/TO-CHECK.md",
       "to": "to-check.html"
     }

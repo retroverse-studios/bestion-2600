@@ -43,3 +43,7 @@
 **Who is sixty?** The round of sixty wanted a sixtieth birthday in the story, and we gave it to Nell's dad. BIORON's book already said how many days old he is, which makes him seventy-four. So it went to an uncle who was born ten days before a New Year, and has been given goats since 1979. Then the sums did the rest. The neighbour from RUNON's book could be a Goat without changing her age, and the Horse and the Goat are one of the six pairs.
 
 **The cat.** It is not on the list. It is on the back cover.
+
+**The box.** The Rat won the race by riding on the Ox, so that is the painting. The first image model could not keep them apart, and made an ox with whiskers. The second gave the Rat a captain's cap that nobody asked for, and it stayed.
+
+**Four to a row.** The poster has the twelve animals in rows of four. That puts the ones four years apart in the same column, and those are the ones that tradition calls good friends. So you find your friends by looking up and down.

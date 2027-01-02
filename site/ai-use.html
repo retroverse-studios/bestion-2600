@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How AI was used · BESTION for the Atari 2600</title>
-<meta name="description" content="BESTION is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2027-01-01: a brief, a cartridge with its…">
+<meta name="description" content="BESTION is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2027-01-02: a brief, a cartridge with its…">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -26,24 +26,25 @@
 <main class="doc-wrap">
   
   <article class="doc">
-<p>BESTION is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2027-01-01: a brief, a cartridge with its title, its readings for one person and for two and its QR code, a web page that a phone opens from that code, a manual, a book for beginners, and a page that says it is coming.</p>
+<p>BESTION is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2027-01-02: a brief, a cartridge with its title, its readings for one person and for two and its QR code, a web page that a phone opens from that code, a manual, a book for beginners, a box, labels, a poster, and a page that says it is coming.</p>
 <h2 id="what-generative-ai-models-did">What generative AI models did</h2>
 <ul>
 <li><strong>The brief.</strong> Suggested that the Chinese years should be a machine of their own and not a page of ASTRON, suggested names, and wrote <a href="brief.html"><code>BRIEF.md</code></a>.</li>
 <li><strong>The dates.</strong> Wrote the program that works out each New Year and each start of spring.</li>
 <li><strong>The cartridge.</strong> Designed the wheel and the pages, and wrote the 6502 assembly code, the Python programs that make its tables and pictures, and the sounds. The date page and the way the screen is drawn come from BIORON and NUMERON, two cartridges of this studio made in the same way.</li>
 <li><strong>The pictures.</strong> Drew the twelve heads, in code.</li>
-<li><strong>The title.</strong> Drew the machine with a beast's ears and a wheel for a face, in code, and wrote the page about how it works.</li>
+<li><strong>The title.</strong> Drew the machine with an animal's ears and a wheel for a face, in code, and wrote the page about how it works.</li>
 <li><strong>The readings.</strong> Wrote them all, and looked up which animals are friends, pairs and opposites.</li>
 <li><strong>The QR code and the phone page.</strong> Wrote the code that draws the QR code, which comes from BIORON, and designed and wrote the web page it opens.</li>
 <li><strong>The manual.</strong> Wrote it, looked up the history in it, took its pictures from the cartridge, and wrote the program that makes its tables.</li>
 <li><strong>The book for beginners.</strong> Looked up more of the history, wrote the words and the story, and wrote the program that lays out its pages and draws its pictures. The twelve heads are the cartridge's. No image model was used for it.</li>
+<li><strong>The box, the labels and the poster.</strong> An image model painted the Rat on the Ox, and <a href="art.html"><code>art/README.md</code></a> has the words it was given. Programs set the type, added the cartridge's heads and drew the poster. A language model wrote the programs and the words.</li>
 <li><strong>The tests.</strong> Wrote the model of the sums and the program that plays the cartridge and checks it.</li>
 <li><strong>The page.</strong> Wrote the words, the HTML, the styles and the script. An image model painted the cabinet and the dust sheet, from descriptions that a language model wrote. A program put the cartridge's twelve animals on the wheel.</li>
 <li><strong>The documents.</strong> Wrote the README, the journal and this page.</li>
 </ul>
 <h2 id="what-i-did">What I did</h2>
-<p>I asked whether ASTRON should have a Chinese horoscope, or whether that should be an app of its own. I chose the name from three. I asked for the Atari 2600 version first and the big one after it, as we did with others in the family. I asked for a page for each that says it is coming. I played the first cartridge, and the wheel felt right. I did not get its joke about restaurant placemats, and saw that nothing on it said "Chinese horoscope", so the words were changed. I also asked whether the name could offend. I asked for a book for beginners, like the ones the others have.</p>
+<p>I asked whether ASTRON should have a Chinese horoscope, or whether that should be an app of its own. I chose the name from three. I asked for the Atari 2600 version first and the big one after it, as we did with others in the family. I asked for a page for each that says it is coming. I played the first cartridge, and the wheel felt right. I did not get its joke about restaurant placemats, and saw that nothing on it said "Chinese horoscope", so the words were changed. I also asked whether the name could offend. I asked for a book for beginners, like the ones the others have, and for a box, a label and a poster.</p>
 <p>I have followed the Atari 2600 scene for years and I am not an expert on this machine. The people who worked out how to program it are.</p>
 <h2 id="what-ai-did-not-make">What AI did not make</h2>
 <p>The twelve animals, the five elements and the calendar are Chinese, and many centuries old. So is the story of the race across the river, which the readings borrow from. The dates come from the <a href="https://www.astro.com/swisseph/">Swiss Ephemeris</a>, by Dieter Koch and Alois Treindl, through ASTRON, and were compared with the calendar of the <a href="https://www.hko.gov.hk/en/gts/time/conversion.htm">Hong Kong Observatory</a>. The lab kit under the cartridge is this studio's own, made in the same way. dasm assembles the code, and Pillow draws the pictures. The fonts on the page are Limelight, by Eben Sorkin, and Alegreya Sans, by Juan Pablo del Peral.</p>
@@ -51,11 +52,12 @@
 <ul>
 <li>I played the first cartridge before the title was added. I will play it in Stella, in the browser, and from a Harmony cartridge on a real Atari 2600 as it is built, and again when it is finished. I plan to try it on an UnoCart and a Wi-Fi cartridge too.</li>
 <li>I check the work by playing it. I do not review the code line by line; the automated checks below do that job.</li>
-<li>A program plays the cartridge with the joystick, in an emulator of the console's processor that counts every cycle. It watches the whole wheel for four birthdays. It checks the sums for the days on each side of the New Year and of the start of spring in all 200 years, and reads every page for enough birthdays to meet every line the cartridge can say. It reads every beast with every beast and every element with every element. It compares every dot and colour of the title and of the page on how it works, and reads the QR code. It compares the QR code of a reading square by square, for one person and for two, and checks that the same menu comes back after it. It also presses buttons at random, and checks that every frame has the right number of lines.</li>
+<li>A program plays the cartridge with the joystick, in an emulator of the console's processor that counts every cycle. It watches the whole wheel for four birthdays. It checks the sums for the days on each side of the New Year and of the start of spring in all 200 years, and reads every page for enough birthdays to meet every line the cartridge can say. It reads every animal with every animal and every element with every element. It compares every dot and colour of the title and of the page on how it works, and reads the QR code. It compares the QR code of a reading square by square, for one person and for two, and checks that the same menu comes back after it. It also presses buttons at random, and checks that every frame has the right number of lines.</li>
 <li>Another program compares the web page's readings with the cartridge's: 4,000 of them, half for two people and about half of the birthdays beside a New Year or the start of spring. A QR reader that is part of macOS read a code off an emulator's screen.</li>
 <li>Another program compares 24 years with the Hong Kong Observatory's calendar. Three are years where another calendar program disagreed with ours. The rest have the New Year and the start of spring on one day, or a leap month near the New Year, or are there to have some from each part of the two centuries. All 24 agree.</li>
 <li>The manual's tables, and the numbers in its sentences, are compared with the cartridge's sums. Its links within the site are checked too.</li>
 <li>The book is made from the same dates, sums and readings as the cartridge. It is not made if a page is too long, if a sentence is missing from it, or if a birthday in the story does not come out as the words say. <a href="to-check.html"><code>book/TO-CHECK.md</code></a> lists the history that rests on one source.</li>
+<li>The poster's dates and readings are the cartridge's too. It is not made if one of its 120 New Years or twelve readings is missing from the page.</li>
 <li>The page was opened by a program at the sizes of a phone and a computer. It lifted the sheet, followed the links, and looked for errors. The phone page was opened in the same way, saved, deleted, brought back and printed.</li>
 </ul>
 <p>Mistakes may remain. If you find one, please <a href="https://github.com/retroverse-studios/bestion-2600/issues">open an issue</a> or send a pull request.</p>

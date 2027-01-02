@@ -64,5 +64,10 @@ pages:
 book:
 	$(PY) book/make.py
 
-.PHONY: all site pages book test test-report $(TESTS:%=test-%)
+# The box, the labels and the poster. It takes about five seconds. Needs Pillow, Chrome, pdftotext, pdftoppm, macOS's Futura and a Chinese font.
+print:
+	$(PY) tools/compose_print.py site/print
+	$(PY) tools/poster.py site/print
+
+.PHONY: all site pages book print test test-report $(TESTS:%=test-%)
 .DELETE_ON_ERROR:
