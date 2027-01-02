@@ -49,3 +49,5 @@
 **Four to a row.** The poster has the twelve animals in rows of four. That puts the ones four years apart in the same column, and those are the ones that tradition calls good friends. So you find your friends by looking up and down.
 
 **The sheet comes off.** BESTION has a page that plays it, and a page of things to print. It is the ninth machine in the arcade, and the last one that was covered.
+
+**A trailer.** It tells the race in three paintings, and then lets the cartridge finish the joke. The wheel slows down and stops at the Rat, the music lands, and the screen says "The Ox remembers. Ask before you climb on somebody's back." That is the Rat's own page of advice, word for word. The birthdays in it are the Atari 2600's, Pac-Man's, and one in February 1985 that many lists get wrong.

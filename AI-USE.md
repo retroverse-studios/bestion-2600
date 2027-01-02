@@ -1,6 +1,6 @@
 # How AI was used
 
-BESTION is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2027-01-02: a brief, a cartridge with its title, its readings for one person and for two and its QR code, a web page that a phone opens from that code, a manual, a book for beginners, a box, labels, a poster, and a page that plays it.
+BESTION is made with the help of generative AI models. This page says what they did, what I did, and how the work is checked. It covers the work up to 2027-01-02: a brief, a cartridge with its title, its readings for one person and for two and its QR code, a web page that a phone opens from that code, a manual, a book for beginners, a box, labels, a poster, a page that plays it, and a trailer.
 
 ## What generative AI models did
 
@@ -14,13 +14,14 @@ BESTION is made with the help of generative AI models. This page says what they 
 - **The manual.** Wrote it, looked up the history in it, took its pictures from the cartridge, and wrote the program that makes its tables.
 - **The book for beginners.** Looked up more of the history, wrote the words and the story, and wrote the program that lays out its pages and draws its pictures. The twelve heads are the cartridge's. No image model was used for it.
 - **The box, the labels and the poster.** An image model painted the Rat on the Ox, and [`art/README.md`](art/README.md) has the words it was given. Programs set the type, added the cartridge's heads and drew the poster. A language model wrote the programs and the words.
+- **The trailer.** Wrote its words and the program that plays the cartridge for it. Generative AI models painted its three pictures, whose words are in [`art/README.md`](art/README.md), and made its voice and its music. The play in it is the cartridge in an emulator.
 - **The tests.** Wrote the model of the sums and the program that plays the cartridge and checks it.
 - **The page.** Wrote the words, the HTML, the styles and the script. An image model painted the cabinet, and the dust sheet that hid it until the cartridge was finished, from descriptions that a language model wrote. A program put the cartridge's twelve animals on the wheel.
 - **The documents.** Wrote the README, the journal and this page.
 
 ## What I did
 
-I asked whether ASTRON should have a Chinese horoscope, or whether that should be an app of its own. I chose the name from three. I asked for the Atari 2600 version first and the big one after it, as we did with others in the family. I asked for a page for each that says it is coming. I played the first cartridge, and the wheel felt right. I did not get its joke about restaurant placemats, and saw that nothing on it said "Chinese horoscope", so the words were changed. I also asked whether the name could offend. I asked for a book for beginners, like the ones the others have, and for a box, a label and a poster.
+I asked whether ASTRON should have a Chinese horoscope, or whether that should be an app of its own. I chose the name from three. I asked for the Atari 2600 version first and the big one after it, as we did with others in the family. I asked for a page for each that says it is coming. I played the first cartridge, and the wheel felt right. I did not get its joke about restaurant placemats, and saw that nothing on it said "Chinese horoscope", so the words were changed. I also asked whether the name could offend. I asked for a book for beginners, like the ones the others have, and for a box, a label, a poster and a trailer. I read the trailer's script and agreed to it before anything was made, then watched the film and had one shot changed.
 
 I have followed the Atari 2600 scene for years and I am not an expert on this machine. The people who worked out how to program it are.
 

@@ -2,7 +2,7 @@
 
 Your Chinese horoscope, for the Atari 2600. Every Chinese year has an animal. Enter a birthday, watch the years go round, and see which animal they stop at.
 
-**[Play it in your browser](https://bestion-2600.retroverse.studio/)**, and read **[the manual](https://bestion-2600.retroverse.studio/manual.html)**, with [a PDF to print](https://bestion-2600.retroverse.studio/manual.pdf). There is [a book for beginners](https://bestion-2600.retroverse.studio/bestion-book.pdf) too, in 76 pages, for doing it with a pencil, and [a box, labels and a poster](https://bestion-2600.retroverse.studio/print.html) to print.
+**[Play it in your browser](https://bestion-2600.retroverse.studio/)**, and read **[the manual](https://bestion-2600.retroverse.studio/manual.html)**, with [a PDF to print](https://bestion-2600.retroverse.studio/manual.pdf). There is [a book for beginners](https://bestion-2600.retroverse.studio/bestion-book.pdf) too, in 76 pages, for doing it with a pencil, and [a box, labels and a poster](https://bestion-2600.retroverse.studio/print.html) to print. There is a [trailer](https://bestion-2600.retroverse.studio/trailer/bestion.mp4), 52 seconds long.
 
 **Status, 2027-01-02:** finished, and it can be played on its page. It has a title screen and a page on how it works, asks for a birthday, turns the wheel, and gives a short reading for the animal and its element. It also reads two people together, and draws a QR code that sends a reading to a phone. It has a manual, a book for beginners, and a box, labels and a poster to print. The [brief](BRIEF.md) has the plan and the [journal](JOURNAL.md) tells how it goes.
 
@@ -52,7 +52,7 @@ BESTION is the ninth of the [Fortune Machines](https://fortune.retroverse.studio
 
 ## The page
 
-`site/` is the page, with nothing to build. `index.html` plays the cartridge with the emulator in `player/`, which comes from BIORON's page. `print.html` has the things to print. `make site` puts a copy of the cartridge in the folder, and Switchbox plays that one too. `report.html` and `report/` are the horoscope on the phone, and are made here: `tools/web_data.py` takes its words and dates from the cartridge's.
+`site/` is the page, with nothing to build. `index.html` plays the cartridge with the emulator in `player/`, which comes from BIORON's page. `print.html` has the things to print. `make site` puts a copy of the cartridge in the folder, and Switchbox plays that one too. `report.html` and `report/` are the horoscope on the phone, and are made here: `tools/web_data.py` takes its words and dates from the cartridge's. `trailer/` has the trailer and its player, which come from [Trailerwright](https://github.com/retroverse-studios/trailerwright).
 
 ## Who made this, and how
 

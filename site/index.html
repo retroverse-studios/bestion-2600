@@ -17,6 +17,8 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="docs.css">
 <script>if (/^#\d{17}$/.test(location.hash)) location.replace("report.html" + location.hash);</script>
+<link rel="stylesheet" href="trailer/player.css">
+<script src="trailer/player.js" defer></script>
 </head>
 <body style="--light: #ffb347; --dark: #4a0d0a">
 <nav class="bar">
@@ -27,13 +29,14 @@
   <a href="print.html">Print</a>
   <a href="ai-use.html">How made</a>
 </nav>
-<header>
+<header data-trailer-stage>
   <div class="words">
     <p class="kind">Your Chinese horoscope for the Atari 2600, just for fun</p>
     <h1>BESTION</h1>
     <p class="line">Every Chinese year has an animal. Enter a birthday and turn a wheel of years. Twelve animals go by, slower and slower, and it stops at yours.</p>
     <p class="state">Born in January or February? Sit down first. You may have been the wrong animal all your life.</p>
-    <p class="act"><a class="go" href="#play">Drop a coin</a><a href="manual.html">Read the manual</a><a href="https://bestion.retroverse.studio/">The big web version</a></p>
+    <p class="act"><a class="go" href="#play">Drop a coin</a><a href="manual.html">Read the manual</a>
+<!-- trailer --><a class="go plain" data-poster="trailer/bestion.jpg" data-trailer data-captions="trailer/bestion.vtt" href="trailer/bestion.mp4" aria-label="Watch the BESTION trailer, 52 seconds">Watch the trailer <span class="rv-time">0:52</span></a><!-- /trailer --><a href="https://bestion.retroverse.studio/">The big web version</a></p>
   </div>
   <div class="stand" id="stand"><img src="img/bestion.webp" width="520" height="1090" alt="Painting: an old red and gold penny arcade machine, lit from inside. In its window is a golden wheel with the twelve animals round it"></div>
 </header>
